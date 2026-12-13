@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **MetricIngestions** | Pointer to **int32** |  | [optional] 
 **DimensionUpdates** | Pointer to **int32** |  | [optional] 
 **AiCredits** | Pointer to **int32** |  | [optional] 
-**DiskSpaceMb** | Pointer to **float32** |  | [optional] 
+**DiskSpaceMb** | Pointer to **float64** |  | [optional] 
 
 ## Methods
 
@@ -287,20 +287,20 @@ HasAiCredits returns a boolean if a field has been set.
 
 ### GetDiskSpaceMb
 
-`func (o *UsageInsightsResponseUsage) GetDiskSpaceMb() float32`
+`func (o *UsageInsightsResponseUsage) GetDiskSpaceMb() float64`
 
 GetDiskSpaceMb returns the DiskSpaceMb field if non-nil, zero value otherwise.
 
 ### GetDiskSpaceMbOk
 
-`func (o *UsageInsightsResponseUsage) GetDiskSpaceMbOk() (*float32, bool)`
+`func (o *UsageInsightsResponseUsage) GetDiskSpaceMbOk() (*float64, bool)`
 
 GetDiskSpaceMbOk returns a tuple with the DiskSpaceMb field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDiskSpaceMb
 
-`func (o *UsageInsightsResponseUsage) SetDiskSpaceMb(v float32)`
+`func (o *UsageInsightsResponseUsage) SetDiskSpaceMb(v float64)`
 
 SetDiskSpaceMb sets DiskSpaceMb field to given value.
 

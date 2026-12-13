@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Op** | **string** | The operation. &#x60;increment&#x60; adds &#x60;value&#x60; (negative to subtract). | 
-**Value** | **float32** | The operand, as a JSON number. | 
+**Value** | **float64** | The operand, as a JSON number. | 
 
 ## Methods
 
 ### NewEntityAttributesInputValueAnyOf1
 
-`func NewEntityAttributesInputValueAnyOf1(op string, value float32, ) *EntityAttributesInputValueAnyOf1`
+`func NewEntityAttributesInputValueAnyOf1(op string, value float64, ) *EntityAttributesInputValueAnyOf1`
 
 NewEntityAttributesInputValueAnyOf1 instantiates a new EntityAttributesInputValueAnyOf1 object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetOp sets Op field to given value.
 
 ### GetValue
 
-`func (o *EntityAttributesInputValueAnyOf1) GetValue() float32`
+`func (o *EntityAttributesInputValueAnyOf1) GetValue() float64`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *EntityAttributesInputValueAnyOf1) GetValueOk() (*float32, bool)`
+`func (o *EntityAttributesInputValueAnyOf1) GetValueOk() (*float64, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *EntityAttributesInputValueAnyOf1) SetValue(v float32)`
+`func (o *EntityAttributesInputValueAnyOf1) SetValue(v float64)`
 
 SetValue sets Value field to given value.
 

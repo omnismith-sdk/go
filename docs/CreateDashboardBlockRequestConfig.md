@@ -10,8 +10,8 @@ Name | Type | Description | Notes
 **BucketWidth** | Pointer to **string** | Time bucket interval for chart data aggregation. Standard values: \&quot;1 min\&quot;, \&quot;5 min\&quot;, \&quot;10 min\&quot;, \&quot;15 min\&quot;, \&quot;1 hour\&quot; (default), \&quot;6 hours\&quot;, \&quot;12 hours\&quot;, \&quot;1 day\&quot;, \&quot;1 week\&quot;, \&quot;1 month\&quot;. | [optional] [default to "1 hour"]
 **Aggregate** | Pointer to **string** | Aggregation function for telemetry metric points: \&quot;avg\&quot; (default for gauge/chart), \&quot;sum\&quot;, \&quot;min\&quot;, \&quot;max\&quot;, \&quot;first\&quot;, \&quot;last\&quot;, \&quot;count\&quot;. | [optional] [default to "avg"]
 **EntityLimit** | Pointer to **int32** | Maximum number of entity series lines to plot concurrently in chart blocks (1-50, default: 10). | [optional] [default to 10]
-**Min** | Pointer to **float32** | Minimum scale value for gauge blocks (default: 0). | [optional] [default to 0]
-**Max** | Pointer to **float32** | Maximum scale value for gauge blocks (default: 100). | [optional] [default to 100]
+**Min** | Pointer to **float64** | Minimum scale value for gauge blocks (default: 0). | [optional] [default to 0]
+**Max** | Pointer to **float64** | Maximum scale value for gauge blocks (default: 100). | [optional] [default to 100]
 **Unit** | Pointer to **NullableString** | Optional unit suffix for gauge blocks (e.g. \&quot;%\&quot;, \&quot;°C\&quot;, \&quot;MB/s\&quot;, \&quot;req/s\&quot;). | [optional] 
 **StartColor** | Pointer to **NullableString** | Start gradient hex color for gauge blocks (e.g. \&quot;#3b82f6\&quot;). | [optional] 
 **MidColor** | Pointer to **NullableString** | Middle gradient hex color for gauge blocks (optional). | [optional] 
@@ -218,20 +218,20 @@ HasEntityLimit returns a boolean if a field has been set.
 
 ### GetMin
 
-`func (o *CreateDashboardBlockRequestConfig) GetMin() float32`
+`func (o *CreateDashboardBlockRequestConfig) GetMin() float64`
 
 GetMin returns the Min field if non-nil, zero value otherwise.
 
 ### GetMinOk
 
-`func (o *CreateDashboardBlockRequestConfig) GetMinOk() (*float32, bool)`
+`func (o *CreateDashboardBlockRequestConfig) GetMinOk() (*float64, bool)`
 
 GetMinOk returns a tuple with the Min field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMin
 
-`func (o *CreateDashboardBlockRequestConfig) SetMin(v float32)`
+`func (o *CreateDashboardBlockRequestConfig) SetMin(v float64)`
 
 SetMin sets Min field to given value.
 
@@ -243,20 +243,20 @@ HasMin returns a boolean if a field has been set.
 
 ### GetMax
 
-`func (o *CreateDashboardBlockRequestConfig) GetMax() float32`
+`func (o *CreateDashboardBlockRequestConfig) GetMax() float64`
 
 GetMax returns the Max field if non-nil, zero value otherwise.
 
 ### GetMaxOk
 
-`func (o *CreateDashboardBlockRequestConfig) GetMaxOk() (*float32, bool)`
+`func (o *CreateDashboardBlockRequestConfig) GetMaxOk() (*float64, bool)`
 
 GetMaxOk returns a tuple with the Max field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMax
 
-`func (o *CreateDashboardBlockRequestConfig) SetMax(v float32)`
+`func (o *CreateDashboardBlockRequestConfig) SetMax(v float64)`
 
 SetMax sets Max field to given value.
 

@@ -265,7 +265,7 @@ import (
 func main() {
 	template := "article" // string | Template UUID or human-readable slug
 	xOmnismithProjectId := "018b2f1b-7c3a-7d2e-8f1a-2b3c4d5e6f7d" // string | The project this call acts on. A credential proves identity and grants a set of projects; it never selects one, so every tenant-scoped call names its target here. The value must be one of the projects in the credential's `projects` claim and must still be reachable — a project the caller is not a member of, or one that has been deleted, is rejected with 403 rather than silently ignored. A project the caller *is* a member of but which the credential predates is also rejected with 403, carrying the code `stale_project_grant`; that one is answered by refreshing the credential once and retrying, and is the only 403 here worth retrying. Omitting the header is not an error: the caller is simply acting with no project selected, and a tenant-scoped operation then answers 409 `no_project_selected`. Two clients holding the same credential may send different values at the same time. (optional)
-	createEntityRequest := *openapiclient.NewCreateEntityRequest(map[string]EntityAttributesInputValue{"key": *openapiclient.NewEntityAttributesInputValue(float32(1), "Op_example")}) // CreateEntityRequest |  (optional)
+	createEntityRequest := *openapiclient.NewCreateEntityRequest(map[string]EntityAttributesInputValue{"key": *openapiclient.NewEntityAttributesInputValue(float64(1), "Op_example")}) // CreateEntityRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1108,7 +1108,7 @@ import (
 
 func main() {
 	id := "018b2f1b-8c1a-75b3-8000-7f0000010000" // string | Unique entity identifier (UUID)
-	replaceEntityRequest := *openapiclient.NewReplaceEntityRequest(map[string]EntityAttributesInputValue{"key": *openapiclient.NewEntityAttributesInputValue(float32(1), "Op_example")}) // ReplaceEntityRequest | 
+	replaceEntityRequest := *openapiclient.NewReplaceEntityRequest(map[string]EntityAttributesInputValue{"key": *openapiclient.NewEntityAttributesInputValue(float64(1), "Op_example")}) // ReplaceEntityRequest | 
 	xOmnismithProjectId := "018b2f1b-7c3a-7d2e-8f1a-2b3c4d5e6f7d" // string | The project this call acts on. A credential proves identity and grants a set of projects; it never selects one, so every tenant-scoped call names its target here. The value must be one of the projects in the credential's `projects` claim and must still be reachable — a project the caller is not a member of, or one that has been deleted, is rejected with 403 rather than silently ignored. A project the caller *is* a member of but which the credential predates is also rejected with 403, carrying the code `stale_project_grant`; that one is answered by refreshing the credential once and retrying, and is the only 403 here worth retrying. Omitting the header is not an error: the caller is simply acting with no project selected, and a tenant-scoped operation then answers 409 `no_project_selected`. Two clients holding the same credential may send different values at the same time. (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -1261,7 +1261,7 @@ import (
 )
 
 func main() {
-	semanticSearchEntitiesRequest := *openapiclient.NewSemanticSearchEntitiesRequest([]float32{float32(0.0123)}) // SemanticSearchEntitiesRequest | 
+	semanticSearchEntitiesRequest := *openapiclient.NewSemanticSearchEntitiesRequest([]float64{float64(0.0123)}) // SemanticSearchEntitiesRequest | 
 	xOmnismithProjectId := "018b2f1b-7c3a-7d2e-8f1a-2b3c4d5e6f7d" // string | The project this call acts on. A credential proves identity and grants a set of projects; it never selects one, so every tenant-scoped call names its target here. The value must be one of the projects in the credential's `projects` claim and must still be reachable — a project the caller is not a member of, or one that has been deleted, is rejected with 403 rather than silently ignored. A project the caller *is* a member of but which the credential predates is also rejected with 403, carrying the code `stale_project_grant`; that one is answered by refreshing the credential once and retrying, and is the only 403 here worth retrying. Omitting the header is not an error: the caller is simply acting with no project selected, and a tenant-scoped operation then answers 409 `no_project_selected`. Two clients holding the same credential may send different values at the same time. (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -1402,7 +1402,7 @@ import (
 
 func main() {
 	template := "customer" // string | Template UUID or human-readable slug
-	upsertEntityByKeyRequest := *openapiclient.NewUpsertEntityByKeyRequest("stripe:cus_NffrFeUfNV2Hib", map[string]EntityAttributesInputValue{"key": *openapiclient.NewEntityAttributesInputValue(float32(1), "Op_example")}) // UpsertEntityByKeyRequest | 
+	upsertEntityByKeyRequest := *openapiclient.NewUpsertEntityByKeyRequest("stripe:cus_NffrFeUfNV2Hib", map[string]EntityAttributesInputValue{"key": *openapiclient.NewEntityAttributesInputValue(float64(1), "Op_example")}) // UpsertEntityByKeyRequest | 
 	xOmnismithProjectId := "018b2f1b-7c3a-7d2e-8f1a-2b3c4d5e6f7d" // string | The project this call acts on. A credential proves identity and grants a set of projects; it never selects one, so every tenant-scoped call names its target here. The value must be one of the projects in the credential's `projects` claim and must still be reachable — a project the caller is not a member of, or one that has been deleted, is rejected with 403 rather than silently ignored. A project the caller *is* a member of but which the credential predates is also rejected with 403, carrying the code `stale_project_grant`; that one is answered by refreshing the credential once and retrying, and is the only 403 here worth retrying. Omitting the header is not an error: the caller is simply acting with no project selected, and a tenant-scoped operation then answers 409 `no_project_selected`. Two clients holding the same credential may send different values at the same time. (optional)
 
 	configuration := openapiclient.NewConfiguration()

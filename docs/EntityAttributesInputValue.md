@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Value** | **float32** | The operand, as a JSON number. | 
+**Value** | **float64** | The operand, as a JSON number. | 
 **UpdatedAt** | Pointer to **time.Time** | RFC 3339 timestamp with an explicit offset (&#x60;Z&#x60; or &#x60;±HH:MM&#x60;). Defaults to now when omitted. | [optional] 
 **Op** | **string** | The operation. &#x60;increment&#x60; adds &#x60;value&#x60; (negative to subtract). | 
 
@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewEntityAttributesInputValue
 
-`func NewEntityAttributesInputValue(value float32, op string, ) *EntityAttributesInputValue`
+`func NewEntityAttributesInputValue(value float64, op string, ) *EntityAttributesInputValue`
 
 NewEntityAttributesInputValue instantiates a new EntityAttributesInputValue object
 This constructor will assign default values to properties that have it defined,
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetValue
 
-`func (o *EntityAttributesInputValue) GetValue() float32`
+`func (o *EntityAttributesInputValue) GetValue() float64`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *EntityAttributesInputValue) GetValueOk() (*float32, bool)`
+`func (o *EntityAttributesInputValue) GetValueOk() (*float64, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *EntityAttributesInputValue) SetValue(v float32)`
+`func (o *EntityAttributesInputValue) SetValue(v float64)`
 
 SetValue sets Value field to given value.
 

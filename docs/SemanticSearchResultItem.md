@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Entity** | Pointer to [**EntityResponse**](EntityResponse.md) |  | [optional] 
-**SimilarityScore** | Pointer to **float32** | Cosine similarity score (0.0 to 1.0, where 1.0 is exact match) | [optional] 
+**SimilarityScore** | Pointer to **float64** | Cosine similarity score (0.0 to 1.0, where 1.0 is exact match) | [optional] 
 
 ## Methods
 
@@ -53,20 +53,20 @@ HasEntity returns a boolean if a field has been set.
 
 ### GetSimilarityScore
 
-`func (o *SemanticSearchResultItem) GetSimilarityScore() float32`
+`func (o *SemanticSearchResultItem) GetSimilarityScore() float64`
 
 GetSimilarityScore returns the SimilarityScore field if non-nil, zero value otherwise.
 
 ### GetSimilarityScoreOk
 
-`func (o *SemanticSearchResultItem) GetSimilarityScoreOk() (*float32, bool)`
+`func (o *SemanticSearchResultItem) GetSimilarityScoreOk() (*float64, bool)`
 
 GetSimilarityScoreOk returns a tuple with the SimilarityScore field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSimilarityScore
 
-`func (o *SemanticSearchResultItem) SetSimilarityScore(v float32)`
+`func (o *SemanticSearchResultItem) SetSimilarityScore(v float64)`
 
 SetSimilarityScore sets SimilarityScore field to given value.
 

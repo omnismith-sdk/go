@@ -10,8 +10,8 @@ Name | Type | Description | Notes
 **BucketWidth** | Pointer to **NullableString** | Time bucket interval for chart aggregation (e.g. \&quot;1 min\&quot;, \&quot;5 min\&quot;, \&quot;1 hour\&quot;, \&quot;1 day\&quot;) | [optional] 
 **Aggregate** | Pointer to **NullableString** | Aggregation function (\&quot;avg\&quot;, \&quot;sum\&quot;, \&quot;min\&quot;, \&quot;max\&quot;, \&quot;first\&quot;, \&quot;last\&quot;, \&quot;count\&quot;) | [optional] 
 **EntityLimit** | Pointer to **NullableInt32** | Maximum entity series count (1-50) | [optional] 
-**Min** | Pointer to **NullableFloat32** | Minimum scale value for gauge blocks | [optional] 
-**Max** | Pointer to **NullableFloat32** | Maximum scale value for gauge blocks | [optional] 
+**Min** | Pointer to **NullableFloat64** | Minimum scale value for gauge blocks | [optional] 
+**Max** | Pointer to **NullableFloat64** | Maximum scale value for gauge blocks | [optional] 
 **Unit** | Pointer to **NullableString** | Unit suffix for gauge blocks (e.g. \&quot;%\&quot;) | [optional] 
 **StartColor** | Pointer to **NullableString** | Start gradient color | [optional] 
 **MidColor** | Pointer to **NullableString** | Middle gradient color | [optional] 
@@ -258,20 +258,20 @@ HasEntityLimit returns a boolean if a field has been set.
 UnsetEntityLimit ensures that no value is present for EntityLimit, not even an explicit nil
 ### GetMin
 
-`func (o *UpdateDashboardBlockRequestConfig) GetMin() float32`
+`func (o *UpdateDashboardBlockRequestConfig) GetMin() float64`
 
 GetMin returns the Min field if non-nil, zero value otherwise.
 
 ### GetMinOk
 
-`func (o *UpdateDashboardBlockRequestConfig) GetMinOk() (*float32, bool)`
+`func (o *UpdateDashboardBlockRequestConfig) GetMinOk() (*float64, bool)`
 
 GetMinOk returns a tuple with the Min field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMin
 
-`func (o *UpdateDashboardBlockRequestConfig) SetMin(v float32)`
+`func (o *UpdateDashboardBlockRequestConfig) SetMin(v float64)`
 
 SetMin sets Min field to given value.
 
@@ -293,20 +293,20 @@ HasMin returns a boolean if a field has been set.
 UnsetMin ensures that no value is present for Min, not even an explicit nil
 ### GetMax
 
-`func (o *UpdateDashboardBlockRequestConfig) GetMax() float32`
+`func (o *UpdateDashboardBlockRequestConfig) GetMax() float64`
 
 GetMax returns the Max field if non-nil, zero value otherwise.
 
 ### GetMaxOk
 
-`func (o *UpdateDashboardBlockRequestConfig) GetMaxOk() (*float32, bool)`
+`func (o *UpdateDashboardBlockRequestConfig) GetMaxOk() (*float64, bool)`
 
 GetMaxOk returns a tuple with the Max field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMax
 
-`func (o *UpdateDashboardBlockRequestConfig) SetMax(v float32)`
+`func (o *UpdateDashboardBlockRequestConfig) SetMax(v float64)`
 
 SetMax sets Max field to given value.
 

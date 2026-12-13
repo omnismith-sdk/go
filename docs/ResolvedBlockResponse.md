@@ -8,10 +8,10 @@ Name | Type | Description | Notes
 **Title** | Pointer to **string** | Block header title | [optional] 
 **Type** | Pointer to **string** | Block type discriminator | [optional] 
 **Count** | Pointer to **int32** | Total count of entities matching template and active filter rules | [optional] 
-**Value** | Pointer to **float32** | Current aggregated metric value | [optional] 
-**Min** | Pointer to **float32** | Configured minimum gauge scale bound | [optional] 
-**Max** | Pointer to **float32** | Configured maximum gauge scale bound | [optional] 
-**Percentage** | Pointer to **float32** | Computed progress percentage within [min, max] bounds | [optional] 
+**Value** | Pointer to **float64** | Current aggregated metric value | [optional] 
+**Min** | Pointer to **float64** | Configured minimum gauge scale bound | [optional] 
+**Max** | Pointer to **float64** | Configured maximum gauge scale bound | [optional] 
+**Percentage** | Pointer to **float64** | Computed progress percentage within [min, max] bounds | [optional] 
 **BucketWidth** | Pointer to **string** | Time-bucket aggregation interval applied to telemetry metrics | [optional] 
 **Series** | Pointer to [**[]ResolvedChartBlockResponseSeriesInner**](ResolvedChartBlockResponseSeriesInner.md) | Time-series data grouped per entity | [optional] 
 **Items** | Pointer to [**[]ResolvedListBlockResponseItemsInner**](ResolvedListBlockResponseItemsInner.md) | List of matching entity records with hydrated attributes | [optional] 
@@ -141,20 +141,20 @@ HasCount returns a boolean if a field has been set.
 
 ### GetValue
 
-`func (o *ResolvedBlockResponse) GetValue() float32`
+`func (o *ResolvedBlockResponse) GetValue() float64`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *ResolvedBlockResponse) GetValueOk() (*float32, bool)`
+`func (o *ResolvedBlockResponse) GetValueOk() (*float64, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *ResolvedBlockResponse) SetValue(v float32)`
+`func (o *ResolvedBlockResponse) SetValue(v float64)`
 
 SetValue sets Value field to given value.
 
@@ -166,20 +166,20 @@ HasValue returns a boolean if a field has been set.
 
 ### GetMin
 
-`func (o *ResolvedBlockResponse) GetMin() float32`
+`func (o *ResolvedBlockResponse) GetMin() float64`
 
 GetMin returns the Min field if non-nil, zero value otherwise.
 
 ### GetMinOk
 
-`func (o *ResolvedBlockResponse) GetMinOk() (*float32, bool)`
+`func (o *ResolvedBlockResponse) GetMinOk() (*float64, bool)`
 
 GetMinOk returns a tuple with the Min field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMin
 
-`func (o *ResolvedBlockResponse) SetMin(v float32)`
+`func (o *ResolvedBlockResponse) SetMin(v float64)`
 
 SetMin sets Min field to given value.
 
@@ -191,20 +191,20 @@ HasMin returns a boolean if a field has been set.
 
 ### GetMax
 
-`func (o *ResolvedBlockResponse) GetMax() float32`
+`func (o *ResolvedBlockResponse) GetMax() float64`
 
 GetMax returns the Max field if non-nil, zero value otherwise.
 
 ### GetMaxOk
 
-`func (o *ResolvedBlockResponse) GetMaxOk() (*float32, bool)`
+`func (o *ResolvedBlockResponse) GetMaxOk() (*float64, bool)`
 
 GetMaxOk returns a tuple with the Max field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMax
 
-`func (o *ResolvedBlockResponse) SetMax(v float32)`
+`func (o *ResolvedBlockResponse) SetMax(v float64)`
 
 SetMax sets Max field to given value.
 
@@ -216,20 +216,20 @@ HasMax returns a boolean if a field has been set.
 
 ### GetPercentage
 
-`func (o *ResolvedBlockResponse) GetPercentage() float32`
+`func (o *ResolvedBlockResponse) GetPercentage() float64`
 
 GetPercentage returns the Percentage field if non-nil, zero value otherwise.
 
 ### GetPercentageOk
 
-`func (o *ResolvedBlockResponse) GetPercentageOk() (*float32, bool)`
+`func (o *ResolvedBlockResponse) GetPercentageOk() (*float64, bool)`
 
 GetPercentageOk returns a tuple with the Percentage field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPercentage
 
-`func (o *ResolvedBlockResponse) SetPercentage(v float32)`
+`func (o *ResolvedBlockResponse) SetPercentage(v float64)`
 
 SetPercentage sets Percentage field to given value.
 

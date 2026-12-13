@@ -7,10 +7,10 @@ Name | Type | Description | Notes
 **BlockId** | Pointer to **string** | Dashboard block unique identifier | [optional] 
 **Title** | Pointer to **string** | Block header title | [optional] 
 **Type** | Pointer to **string** | Block type discriminator | [optional] 
-**Value** | Pointer to **float32** | Current aggregated metric value | [optional] 
-**Min** | Pointer to **float32** | Configured minimum gauge scale bound | [optional] 
-**Max** | Pointer to **float32** | Configured maximum gauge scale bound | [optional] 
-**Percentage** | Pointer to **float32** | Computed progress percentage within [min, max] bounds | [optional] 
+**Value** | Pointer to **float64** | Current aggregated metric value | [optional] 
+**Min** | Pointer to **float64** | Configured minimum gauge scale bound | [optional] 
+**Max** | Pointer to **float64** | Configured maximum gauge scale bound | [optional] 
+**Percentage** | Pointer to **float64** | Computed progress percentage within [min, max] bounds | [optional] 
 
 ## Methods
 
@@ -108,20 +108,20 @@ HasType returns a boolean if a field has been set.
 
 ### GetValue
 
-`func (o *ResolvedGaugeBlockResponse) GetValue() float32`
+`func (o *ResolvedGaugeBlockResponse) GetValue() float64`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *ResolvedGaugeBlockResponse) GetValueOk() (*float32, bool)`
+`func (o *ResolvedGaugeBlockResponse) GetValueOk() (*float64, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *ResolvedGaugeBlockResponse) SetValue(v float32)`
+`func (o *ResolvedGaugeBlockResponse) SetValue(v float64)`
 
 SetValue sets Value field to given value.
 
@@ -133,20 +133,20 @@ HasValue returns a boolean if a field has been set.
 
 ### GetMin
 
-`func (o *ResolvedGaugeBlockResponse) GetMin() float32`
+`func (o *ResolvedGaugeBlockResponse) GetMin() float64`
 
 GetMin returns the Min field if non-nil, zero value otherwise.
 
 ### GetMinOk
 
-`func (o *ResolvedGaugeBlockResponse) GetMinOk() (*float32, bool)`
+`func (o *ResolvedGaugeBlockResponse) GetMinOk() (*float64, bool)`
 
 GetMinOk returns a tuple with the Min field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMin
 
-`func (o *ResolvedGaugeBlockResponse) SetMin(v float32)`
+`func (o *ResolvedGaugeBlockResponse) SetMin(v float64)`
 
 SetMin sets Min field to given value.
 
@@ -158,20 +158,20 @@ HasMin returns a boolean if a field has been set.
 
 ### GetMax
 
-`func (o *ResolvedGaugeBlockResponse) GetMax() float32`
+`func (o *ResolvedGaugeBlockResponse) GetMax() float64`
 
 GetMax returns the Max field if non-nil, zero value otherwise.
 
 ### GetMaxOk
 
-`func (o *ResolvedGaugeBlockResponse) GetMaxOk() (*float32, bool)`
+`func (o *ResolvedGaugeBlockResponse) GetMaxOk() (*float64, bool)`
 
 GetMaxOk returns a tuple with the Max field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMax
 
-`func (o *ResolvedGaugeBlockResponse) SetMax(v float32)`
+`func (o *ResolvedGaugeBlockResponse) SetMax(v float64)`
 
 SetMax sets Max field to given value.
 
@@ -183,20 +183,20 @@ HasMax returns a boolean if a field has been set.
 
 ### GetPercentage
 
-`func (o *ResolvedGaugeBlockResponse) GetPercentage() float32`
+`func (o *ResolvedGaugeBlockResponse) GetPercentage() float64`
 
 GetPercentage returns the Percentage field if non-nil, zero value otherwise.
 
 ### GetPercentageOk
 
-`func (o *ResolvedGaugeBlockResponse) GetPercentageOk() (*float32, bool)`
+`func (o *ResolvedGaugeBlockResponse) GetPercentageOk() (*float64, bool)`
 
 GetPercentageOk returns a tuple with the Percentage field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPercentage
 
-`func (o *ResolvedGaugeBlockResponse) SetPercentage(v float32)`
+`func (o *ResolvedGaugeBlockResponse) SetPercentage(v float64)`
 
 SetPercentage sets Percentage field to given value.
 

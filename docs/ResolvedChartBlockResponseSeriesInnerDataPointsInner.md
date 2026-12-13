@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Time** | Pointer to **time.Time** | Bucket start timestamp in ISO 8601 format | [optional] 
-**Value** | Pointer to **float32** | Aggregated metric value in bucket | [optional] 
+**Value** | Pointer to **float64** | Aggregated metric value in bucket | [optional] 
 
 ## Methods
 
@@ -53,20 +53,20 @@ HasTime returns a boolean if a field has been set.
 
 ### GetValue
 
-`func (o *ResolvedChartBlockResponseSeriesInnerDataPointsInner) GetValue() float32`
+`func (o *ResolvedChartBlockResponseSeriesInnerDataPointsInner) GetValue() float64`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *ResolvedChartBlockResponseSeriesInnerDataPointsInner) GetValueOk() (*float32, bool)`
+`func (o *ResolvedChartBlockResponseSeriesInnerDataPointsInner) GetValueOk() (*float64, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *ResolvedChartBlockResponseSeriesInnerDataPointsInner) SetValue(v float32)`
+`func (o *ResolvedChartBlockResponseSeriesInnerDataPointsInner) SetValue(v float64)`
 
 SetValue sets Value field to given value.
 
