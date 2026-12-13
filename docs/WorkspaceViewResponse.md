@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **WorkspaceId** | Pointer to **string** | Parent workspace unique identifier | [optional] 
 **TemplateId** | Pointer to **string** | Bound entity template unique identifier | [optional] 
 **Name** | Pointer to **string** | Display name for the view pane tab or header | [optional] 
-**Filters** | Pointer to **[]map[string]interface{}** | Dynamic filter rules applied to entities in this view | [optional] 
+**FilterGroups** | Pointer to [**[][]WorkspaceViewFilter**]([]WorkspaceViewFilter.md) | Grouped OR-of-AND filter conditions applied to entities in this view: conditions inside a group are AND-ed, groups are OR-ed. &#x60;[]&#x60; applies no filter, &#x60;[[a, b]]&#x60; is &#x60;a AND b&#x60;, &#x60;[[a], [b, c]]&#x60; is &#x60;a OR (b AND c)&#x60;. Each condition has &#x60;{field, operator, value, is_active}&#x60;. Non-canonical operators, flat arrays, empty groups, or invalid value shapes are refused with 422. | [optional] 
 **SearchString** | Pointer to **NullableString** | Active search query string | [optional] 
 **SearchMode** | Pointer to **string** | Search execution mode | [optional] 
 **Sort** | Pointer to [**WorkspaceViewResponseSort**](WorkspaceViewResponseSort.md) |  | [optional] 
@@ -138,30 +138,30 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
-### GetFilters
+### GetFilterGroups
 
-`func (o *WorkspaceViewResponse) GetFilters() []map[string]interface{}`
+`func (o *WorkspaceViewResponse) GetFilterGroups() [][]WorkspaceViewFilter`
 
-GetFilters returns the Filters field if non-nil, zero value otherwise.
+GetFilterGroups returns the FilterGroups field if non-nil, zero value otherwise.
 
-### GetFiltersOk
+### GetFilterGroupsOk
 
-`func (o *WorkspaceViewResponse) GetFiltersOk() (*[]map[string]interface{}, bool)`
+`func (o *WorkspaceViewResponse) GetFilterGroupsOk() (*[][]WorkspaceViewFilter, bool)`
 
-GetFiltersOk returns a tuple with the Filters field if it's non-nil, zero value otherwise
+GetFilterGroupsOk returns a tuple with the FilterGroups field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetFilters
+### SetFilterGroups
 
-`func (o *WorkspaceViewResponse) SetFilters(v []map[string]interface{})`
+`func (o *WorkspaceViewResponse) SetFilterGroups(v [][]WorkspaceViewFilter)`
 
-SetFilters sets Filters field to given value.
+SetFilterGroups sets FilterGroups field to given value.
 
-### HasFilters
+### HasFilterGroups
 
-`func (o *WorkspaceViewResponse) HasFilters() bool`
+`func (o *WorkspaceViewResponse) HasFilterGroups() bool`
 
-HasFilters returns a boolean if a field has been set.
+HasFilterGroups returns a boolean if a field has been set.
 
 ### GetSearchString
 

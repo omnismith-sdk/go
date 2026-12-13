@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **DataType** | Pointer to **int32** | 0: String, 1: Number, 2: Boolean, 3: Datetime, 4: Date, 5: File, 6: Image, 7: Markdown | [optional] 
 **TemplateIds** | Pointer to **[]string** | Array of template UUIDs associated with this attribute | [optional] 
 **ReferenceConfig** | Pointer to [**NullableAttributeResponseReferenceConfig**](AttributeResponseReferenceConfig.md) |  | [optional] 
+**ListItems** | Pointer to [**[]ListItemResponse**](ListItemResponse.md) | Selectable choice options for List (2) attributes (omitted for non-list attributes) | [optional] 
 **CreatedAt** | Pointer to **time.Time** | Creation timestamp | [optional] 
 **UpdatedAt** | Pointer to **time.Time** | Last update timestamp | [optional] 
 **DeletedAt** | Pointer to **NullableTime** | Deletion timestamp if soft-deleted | [optional] 
@@ -265,6 +266,41 @@ HasReferenceConfig returns a boolean if a field has been set.
 `func (o *AttributeResponse) UnsetReferenceConfig()`
 
 UnsetReferenceConfig ensures that no value is present for ReferenceConfig, not even an explicit nil
+### GetListItems
+
+`func (o *AttributeResponse) GetListItems() []ListItemResponse`
+
+GetListItems returns the ListItems field if non-nil, zero value otherwise.
+
+### GetListItemsOk
+
+`func (o *AttributeResponse) GetListItemsOk() (*[]ListItemResponse, bool)`
+
+GetListItemsOk returns a tuple with the ListItems field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetListItems
+
+`func (o *AttributeResponse) SetListItems(v []ListItemResponse)`
+
+SetListItems sets ListItems field to given value.
+
+### HasListItems
+
+`func (o *AttributeResponse) HasListItems() bool`
+
+HasListItems returns a boolean if a field has been set.
+
+### SetListItemsNil
+
+`func (o *AttributeResponse) SetListItemsNil(b bool)`
+
+ SetListItemsNil sets the value for ListItems to be an explicit nil
+
+### UnsetListItems
+`func (o *AttributeResponse) UnsetListItems()`
+
+UnsetListItems ensures that no value is present for ListItems, not even an explicit nil
 ### GetCreatedAt
 
 `func (o *AttributeResponse) GetCreatedAt() time.Time`

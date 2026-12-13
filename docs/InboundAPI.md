@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**GetInboundDelivery**](InboundAPI.md#GetInboundDelivery) | **Get** /templates/{templateId}/inbound-endpoints/{id}/deliveries/{deliveryId} | Get one delivery an inbound endpoint received
 [**GetTemplateInboundEndpoint**](InboundAPI.md#GetTemplateInboundEndpoint) | **Get** /templates/{templateId}/inbound-endpoints/{id} | Get an inbound endpoint
 [**ListInboundDeliveries**](InboundAPI.md#ListInboundDeliveries) | **Get** /templates/{templateId}/inbound-endpoints/{id}/deliveries | List the deliveries an inbound endpoint received
+[**ListProjectInboundEndpoints**](InboundAPI.md#ListProjectInboundEndpoints) | **Get** /inbound-endpoints | List inbound endpoints across the project with delivery health
 [**ListTemplateInboundEndpoints**](InboundAPI.md#ListTemplateInboundEndpoints) | **Get** /templates/{templateId}/inbound-endpoints | List the inbound endpoints of a template
 [**PreviewInboundMapping**](InboundAPI.md#PreviewInboundMapping) | **Post** /templates/{templateId}/inbound-endpoints/{id}/preview | Preview what an inbound mapping does with a sample payload
 [**ReceiveInboundDelivery**](InboundAPI.md#ReceiveInboundDelivery) | **Post** /inbound/{projectId}/{endpointId} | Receive a delivery from an outside system
@@ -543,6 +544,72 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ListInboundDeliveries200Response**](ListInboundDeliveries200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListProjectInboundEndpoints
+
+> ListProjectInboundEndpoints200Response ListProjectInboundEndpoints(ctx).XOmnismithProjectId(xOmnismithProjectId).Execute()
+
+List inbound endpoints across the project with delivery health
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/omnismith-sdk/go"
+)
+
+func main() {
+	xOmnismithProjectId := "018b2f1b-7c3a-7d2e-8f1a-2b3c4d5e6f7d" // string | The project this call acts on. A credential proves identity and grants a set of projects; it never selects one, so every tenant-scoped call names its target here. The value must be one of the projects in the credential's `projects` claim and must still be reachable — a project the caller is not a member of, or one that has been deleted, is rejected with 403 rather than silently ignored. A project the caller *is* a member of but which the credential predates is also rejected with 403, carrying the code `stale_project_grant`; that one is answered by refreshing the credential once and retrying, and is the only 403 here worth retrying. Omitting the header is not an error: the caller is simply acting with no project selected, and a tenant-scoped operation then answers 409 `no_project_selected`. Two clients holding the same credential may send different values at the same time. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.InboundAPI.ListProjectInboundEndpoints(context.Background()).XOmnismithProjectId(xOmnismithProjectId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InboundAPI.ListProjectInboundEndpoints``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListProjectInboundEndpoints`: ListProjectInboundEndpoints200Response
+	fmt.Fprintf(os.Stdout, "Response from `InboundAPI.ListProjectInboundEndpoints`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListProjectInboundEndpointsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **xOmnismithProjectId** | **string** | The project this call acts on. A credential proves identity and grants a set of projects; it never selects one, so every tenant-scoped call names its target here. The value must be one of the projects in the credential&#39;s &#x60;projects&#x60; claim and must still be reachable — a project the caller is not a member of, or one that has been deleted, is rejected with 403 rather than silently ignored. A project the caller *is* a member of but which the credential predates is also rejected with 403, carrying the code &#x60;stale_project_grant&#x60;; that one is answered by refreshing the credential once and retrying, and is the only 403 here worth retrying. Omitting the header is not an error: the caller is simply acting with no project selected, and a tenant-scoped operation then answers 409 &#x60;no_project_selected&#x60;. Two clients holding the same credential may send different values at the same time. | 
+
+### Return type
+
+[**ListProjectInboundEndpoints200Response**](ListProjectInboundEndpoints200Response.md)
 
 ### Authorization
 

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Value** | Pointer to **string** | New serialized attribute value | [optional] 
 **EntityId** | Pointer to **string** | Target entity UUID | [optional] 
 **AuthorEmail** | Pointer to **NullableString** | Actor email who performed the change | [optional] 
+**Actor** | Pointer to [**NullableActorResponse**](ActorResponse.md) |  | [optional] 
 **ActionSlug** | Pointer to **NullableString** | Slug of the entity action that produced this change, when the write was an action execution rather than a plain update | [optional] 
 
 ## Methods
@@ -201,6 +202,41 @@ HasAuthorEmail returns a boolean if a field has been set.
 `func (o *GetEntityHistory200ResponseItemsInner) UnsetAuthorEmail()`
 
 UnsetAuthorEmail ensures that no value is present for AuthorEmail, not even an explicit nil
+### GetActor
+
+`func (o *GetEntityHistory200ResponseItemsInner) GetActor() ActorResponse`
+
+GetActor returns the Actor field if non-nil, zero value otherwise.
+
+### GetActorOk
+
+`func (o *GetEntityHistory200ResponseItemsInner) GetActorOk() (*ActorResponse, bool)`
+
+GetActorOk returns a tuple with the Actor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetActor
+
+`func (o *GetEntityHistory200ResponseItemsInner) SetActor(v ActorResponse)`
+
+SetActor sets Actor field to given value.
+
+### HasActor
+
+`func (o *GetEntityHistory200ResponseItemsInner) HasActor() bool`
+
+HasActor returns a boolean if a field has been set.
+
+### SetActorNil
+
+`func (o *GetEntityHistory200ResponseItemsInner) SetActorNil(b bool)`
+
+ SetActorNil sets the value for Actor to be an explicit nil
+
+### UnsetActor
+`func (o *GetEntityHistory200ResponseItemsInner) UnsetActor()`
+
+UnsetActor ensures that no value is present for Actor, not even an explicit nil
 ### GetActionSlug
 
 `func (o *GetEntityHistory200ResponseItemsInner) GetActionSlug() string`

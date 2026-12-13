@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **Attributes** | Pointer to [**[]TemplateResponseAttributesInner**](TemplateResponseAttributesInner.md) | Template attributes with their per-template default values. | [optional] 
 **Groups** | Pointer to [**[]TemplateGroupResponse**](TemplateGroupResponse.md) | Ordered attribute groups for organizing template fields into visual UI sections. | [optional] 
 **PinnedMetricIds** | Pointer to **[]string** | Ordered metric attribute UUIDs summarised on the record details view. Empty means the first metrics of the template are shown. | [optional] 
+**DisplayAttributeId** | Pointer to **NullableString** | Explicit bound displayable dimension attribute UUID used as the record title, or null if unset. | [optional] 
 **CreatedAt** | Pointer to **time.Time** | Creation timestamp | [optional] 
 **UpdatedAt** | Pointer to **time.Time** | Last update timestamp | [optional] 
 **DeletedAt** | Pointer to **NullableTime** | Deletion timestamp if soft-deleted | [optional] 
@@ -291,6 +292,41 @@ SetPinnedMetricIds sets PinnedMetricIds field to given value.
 
 HasPinnedMetricIds returns a boolean if a field has been set.
 
+### GetDisplayAttributeId
+
+`func (o *TemplateResponse) GetDisplayAttributeId() string`
+
+GetDisplayAttributeId returns the DisplayAttributeId field if non-nil, zero value otherwise.
+
+### GetDisplayAttributeIdOk
+
+`func (o *TemplateResponse) GetDisplayAttributeIdOk() (*string, bool)`
+
+GetDisplayAttributeIdOk returns a tuple with the DisplayAttributeId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDisplayAttributeId
+
+`func (o *TemplateResponse) SetDisplayAttributeId(v string)`
+
+SetDisplayAttributeId sets DisplayAttributeId field to given value.
+
+### HasDisplayAttributeId
+
+`func (o *TemplateResponse) HasDisplayAttributeId() bool`
+
+HasDisplayAttributeId returns a boolean if a field has been set.
+
+### SetDisplayAttributeIdNil
+
+`func (o *TemplateResponse) SetDisplayAttributeIdNil(b bool)`
+
+ SetDisplayAttributeIdNil sets the value for DisplayAttributeId to be an explicit nil
+
+### UnsetDisplayAttributeId
+`func (o *TemplateResponse) UnsetDisplayAttributeId()`
+
+UnsetDisplayAttributeId ensures that no value is present for DisplayAttributeId, not even an explicit nil
 ### GetCreatedAt
 
 `func (o *TemplateResponse) GetCreatedAt() time.Time`

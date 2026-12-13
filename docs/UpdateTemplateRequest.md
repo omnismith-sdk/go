@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **AttributeIds** | Pointer to **[]string** | Flat list of attribute UUIDs to associate without custom defaults. | [optional] 
 **AttributeSlugs** | Pointer to **[]string** | Flat list of attribute slugs to associate with this template. | [optional] 
 **Slug** | Pointer to **NullableString** | Updated unique slug identifier within the project. | [optional] 
+**DisplayAttributeId** | Pointer to **NullableString** | Optional UUID of a bound displayable dimension attribute (string, number, date, or datetime) used as the record title. Omit to keep current value; send null to clear. | [optional] 
 
 ## Methods
 
@@ -293,6 +294,41 @@ HasSlug returns a boolean if a field has been set.
 `func (o *UpdateTemplateRequest) UnsetSlug()`
 
 UnsetSlug ensures that no value is present for Slug, not even an explicit nil
+### GetDisplayAttributeId
+
+`func (o *UpdateTemplateRequest) GetDisplayAttributeId() string`
+
+GetDisplayAttributeId returns the DisplayAttributeId field if non-nil, zero value otherwise.
+
+### GetDisplayAttributeIdOk
+
+`func (o *UpdateTemplateRequest) GetDisplayAttributeIdOk() (*string, bool)`
+
+GetDisplayAttributeIdOk returns a tuple with the DisplayAttributeId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDisplayAttributeId
+
+`func (o *UpdateTemplateRequest) SetDisplayAttributeId(v string)`
+
+SetDisplayAttributeId sets DisplayAttributeId field to given value.
+
+### HasDisplayAttributeId
+
+`func (o *UpdateTemplateRequest) HasDisplayAttributeId() bool`
+
+HasDisplayAttributeId returns a boolean if a field has been set.
+
+### SetDisplayAttributeIdNil
+
+`func (o *UpdateTemplateRequest) SetDisplayAttributeIdNil(b bool)`
+
+ SetDisplayAttributeIdNil sets the value for DisplayAttributeId to be an explicit nil
+
+### UnsetDisplayAttributeId
+`func (o *UpdateTemplateRequest) UnsetDisplayAttributeId()`
+
+UnsetDisplayAttributeId ensures that no value is present for DisplayAttributeId, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **AttributeId** | Pointer to **string** | UUID of the parent List attribute | [optional] 
 **Value** | Pointer to **string** | Display label / choice value | [optional] 
 **SortOrder** | Pointer to **int32** | Display sorting rank (lower numbers first) | [optional] 
+**Tone** | Pointer to **string** | Semantic tone for this choice option | [optional] 
 
 ## Methods
 
@@ -127,6 +128,31 @@ SetSortOrder sets SortOrder field to given value.
 `func (o *ListItemResponse) HasSortOrder() bool`
 
 HasSortOrder returns a boolean if a field has been set.
+
+### GetTone
+
+`func (o *ListItemResponse) GetTone() string`
+
+GetTone returns the Tone field if non-nil, zero value otherwise.
+
+### GetToneOk
+
+`func (o *ListItemResponse) GetToneOk() (*string, bool)`
+
+GetToneOk returns a tuple with the Tone field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTone
+
+`func (o *ListItemResponse) SetTone(v string)`
+
+SetTone sets Tone field to given value.
+
+### HasTone
+
+`func (o *ListItemResponse) HasTone() bool`
+
+HasTone returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

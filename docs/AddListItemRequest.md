@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Value** | **string** | Display value / label for the new choice option. | 
 **SortOrder** | Pointer to **int32** | Sorting rank for display ordering (lower numbers appear first). | [optional] [default to 0]
 **Id** | Pointer to **NullableString** | Optional explicit UUID for the item. Generated automatically if omitted. | [optional] 
+**Tone** | Pointer to **string** | Semantic tone for this choice option. | [optional] [default to "neutral"]
 
 ## Methods
 
@@ -107,6 +108,31 @@ HasId returns a boolean if a field has been set.
 `func (o *AddListItemRequest) UnsetId()`
 
 UnsetId ensures that no value is present for Id, not even an explicit nil
+### GetTone
+
+`func (o *AddListItemRequest) GetTone() string`
+
+GetTone returns the Tone field if non-nil, zero value otherwise.
+
+### GetToneOk
+
+`func (o *AddListItemRequest) GetToneOk() (*string, bool)`
+
+GetToneOk returns a tuple with the Tone field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTone
+
+`func (o *AddListItemRequest) SetTone(v string)`
+
+SetTone sets Tone field to given value.
+
+### HasTone
+
+`func (o *AddListItemRequest) HasTone() bool`
+
+HasTone returns a boolean if a field has been set.
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

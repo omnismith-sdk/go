@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **AttributeSlugs** | Pointer to **[]string** | Flat list of attribute slugs to associate with this template by slug resolution. | [optional] 
 **Id** | Pointer to **NullableString** | Optional explicit client-generated UUIDv7. Generated automatically if omitted. | [optional] 
 **Slug** | Pointer to **NullableString** | Unique template slug identifier (letters, numbers, underscores). Auto-generated from name if omitted. | [optional] 
+**DisplayAttributeId** | Pointer to **NullableString** | Optional UUID of a bound displayable dimension attribute (string, number, date, or datetime) used as the record title. | [optional] 
 
 ## Methods
 
@@ -319,6 +320,41 @@ HasSlug returns a boolean if a field has been set.
 `func (o *CreateTemplateRequest) UnsetSlug()`
 
 UnsetSlug ensures that no value is present for Slug, not even an explicit nil
+### GetDisplayAttributeId
+
+`func (o *CreateTemplateRequest) GetDisplayAttributeId() string`
+
+GetDisplayAttributeId returns the DisplayAttributeId field if non-nil, zero value otherwise.
+
+### GetDisplayAttributeIdOk
+
+`func (o *CreateTemplateRequest) GetDisplayAttributeIdOk() (*string, bool)`
+
+GetDisplayAttributeIdOk returns a tuple with the DisplayAttributeId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDisplayAttributeId
+
+`func (o *CreateTemplateRequest) SetDisplayAttributeId(v string)`
+
+SetDisplayAttributeId sets DisplayAttributeId field to given value.
+
+### HasDisplayAttributeId
+
+`func (o *CreateTemplateRequest) HasDisplayAttributeId() bool`
+
+HasDisplayAttributeId returns a boolean if a field has been set.
+
+### SetDisplayAttributeIdNil
+
+`func (o *CreateTemplateRequest) SetDisplayAttributeIdNil(b bool)`
+
+ SetDisplayAttributeIdNil sets the value for DisplayAttributeId to be an explicit nil
+
+### UnsetDisplayAttributeId
+`func (o *CreateTemplateRequest) UnsetDisplayAttributeId()`
+
+UnsetDisplayAttributeId ensures that no value is present for DisplayAttributeId, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

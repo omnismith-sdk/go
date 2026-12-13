@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   description: API Documentation for Omnismith
   title: Omnismith API
-  version: 1.0.18
+  version: 1.0.19
   x-logo:
     url: https://omnismith.io/logo.png
     backgroundColor: transparent
@@ -3193,9 +3193,9 @@ paths:
         ]
         ```
         - **`field`**: attribute slug or UUID, a standard field (`id`, `created_at`, `updated_at`, `external_key`), or a one-hop path `<reference>.<attribute>` that filters on an attribute of the referenced record (e.g. `customer.tier`). One hop only.
-        - **`operator`** and **`value`**: `eq`, `neq`, `gt`, `lt`, `like` (case-insensitive substring), `not-like` take a string; `in`, `not-in` take a non-empty list of strings; `between` takes `[lower, upper]` (inclusive; number, date, datetime attributes and `created_at` / `updated_at`); `empty`, `not-empty` take no value. `external_key` accepts every operator except `gt`, `lt` and `between`.
+        - **`operator`** and **`value`**: `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `contains` (case-insensitive substring), `not_contains` take a string; `in`, `not_in` take a non-empty list of strings; `between` takes `[lower, upper]` (inclusive; number, date, datetime attributes and `created_at` / `updated_at`); `is_empty`, `is_not_empty` take no value. `external_key` accepts every operator except `gt`, `gte`, `lt`, `lte` and `between`.
         - List and reference attributes compare the stored id (from `list_item_ids` / `reference_entity_ids` or the schema), never the label.
-        - Unknown fields, operators that do not fit the field, malformed values and paths that do not traverse a reference are refused with 400 naming the valid fields; a path into a template the caller may not view is 403.
+        - Non-canonical or unknown operators are refused with 422; unknown fields, operators that do not fit the field, malformed values and paths that do not traverse a reference are refused with 400 naming the valid fields; a path into a template the caller may not view is 403.
 
         ### Sorting & Pagination
         - `sort_field`: Attribute UUID, slug, or standard column (`id`, `created_at`, `updated_at`, `deleted_at`).
@@ -5677,9 +5677,9 @@ paths:
         ]
         ```
         - **`field`**: attribute slug or UUID, a standard field (`id`, `created_at`, `updated_at`, `external_key`), or a one-hop path `<reference>.<attribute>` that filters on an attribute of the referenced record (e.g. `customer.tier`). One hop only.
-        - **`operator`** and **`value`**: `eq`, `neq`, `gt`, `lt`, `like` (case-insensitive substring), `not-like` take a string; `in`, `not-in` take a non-empty list of strings; `between` takes `[lower, upper]` (inclusive; number, date, datetime attributes and `created_at` / `updated_at`); `empty`, `not-empty` take no value. `external_key` accepts every operator except `gt`, `lt` and `between`.
+        - **`operator`** and **`value`**: `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `contains` (case-insensitive substring), `not_contains` take a string; `in`, `not_in` take a non-empty list of strings; `between` takes `[lower, upper]` (inclusive; number, date, datetime attributes and `created_at` / `updated_at`); `is_empty`, `is_not_empty` take no value. `external_key` accepts every operator except `gt`, `gte`, `lt`, `lte` and `between`.
         - List and reference attributes compare the stored id (from `list_item_ids` / `reference_entity_ids` or the schema), never the label.
-        - Unknown fields, operators that do not fit the field, malformed values and paths that do not traverse a reference are refused with 400 naming the valid fields; a path into a template the caller may not view is 403.
+        - Non-canonical or unknown operators are refused with 422; unknown fields, operators that do not fit the field, malformed values and paths that do not traverse a reference are refused with 400 naming the valid fields; a path into a template the caller may not view is 403.
 
         ### Sorting
         Sort results via `sort_field` (attribute UUID, slug, or standard timestamp) and `sort_direction` (`asc`/`desc`).
@@ -9426,6 +9426,69 @@ paths:
       summary: List the deliveries an inbound endpoint received
       tags:
       - Inbound
+  /inbound-endpoints:
+    get:
+      description: "Returns every inbound webhook endpoint across all templates the\
+        \ caller has permission to view in the selected project, including template\
+        \ metadata, last delivery summary, and last signature failure timestamp."
+      operationId: listProjectInboundEndpoints
+      parameters:
+      - description: "The project this call acts on. A credential proves identity\
+          \ and grants a set of projects; it never selects one, so every tenant-scoped\
+          \ call names its target here. The value must be one of the projects in the\
+          \ credential's `projects` claim and must still be reachable — a project\
+          \ the caller is not a member of, or one that has been deleted, is rejected\
+          \ with 403 rather than silently ignored. A project the caller *is* a member\
+          \ of but which the credential predates is also rejected with 403, carrying\
+          \ the code `stale_project_grant`; that one is answered by refreshing the\
+          \ credential once and retrying, and is the only 403 here worth retrying.\
+          \ Omitting the header is not an error: the caller is simply acting with\
+          \ no project selected, and a tenant-scoped operation then answers 409 `no_project_selected`.\
+          \ Two clients holding the same credential may send different values at the\
+          \ same time."
+        example: 018b2f1b-7c3a-7d2e-8f1a-2b3c4d5e6f7d
+        explode: false
+        in: header
+        name: X-Omnismith-Project-Id
+        required: false
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/listProjectInboundEndpoints_200_response"
+          description: Inbound endpoints in the project
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Forbidden
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "No project is selected. The caller is authenticated but the\
+            \ request is tenant-scoped, so a project must be selected before it can\
+            \ be answered. The response body carries `\"code\": \"no_project_selected\"\
+            `, which clients branch on to offer a project picker rather than an access-denied\
+            \ message."
+      security:
+      - bearerAuth: []
+      summary: List inbound endpoints across the project with delivery health
+      tags:
+      - Inbound
   /templates/{templateId}/inbound-endpoints/{id}/preview:
     post:
       description: |-
@@ -10221,6 +10284,29 @@ paths:
       summary: Get OAuth Authorization Server Metadata
       tags:
       - OAuth
+  /oauth/authorized-clients:
+    get:
+      description: Lists every external OAuth/MCP client that currently holds active
+        grants or refresh tokens for the authenticated user across all projects.
+      operationId: listAuthorizedOAuthClients
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/listAuthorizedOAuthClients_200_response"
+          description: Active authorized OAuth clients for the authenticated user
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Unauthorized
+      security:
+      - bearerAuth: []
+      summary: List authorized OAuth clients for the current user
+      tags:
+      - OAuth
   /oauth/register:
     post:
       description: Dynamically registers a new OAuth client per RFC 7591 (Dynamic
@@ -10243,6 +10329,41 @@ paths:
         "400":
           description: Invalid client registration parameters
       summary: Register Dynamic OAuth Client
+      tags:
+      - OAuth
+  /oauth/authorized-clients/{clientId}:
+    delete:
+      description: Revokes all active refresh tokens and invalidates unused authorization
+        codes issued to the specified OAuth client for the authenticated user.
+      operationId: revokeAuthorizedOAuthClient
+      parameters:
+      - description: OAuth client identifier to revoke
+        explode: false
+        in: path
+        name: clientId
+        required: true
+        schema:
+          example: omni_client_0195a8f2c3e471238000000000000001
+          type: string
+        style: simple
+      responses:
+        "204":
+          description: OAuth client grants revoked
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Unauthorized
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Not Found
+      security:
+      - bearerAuth: []
+      summary: Revoke all grants for an authorized OAuth client
       tags:
       - OAuth
   /oauth/revoke:
@@ -10507,9 +10628,11 @@ paths:
   /projects/{id}/users/invite:
     post:
       description: "Invites a user to join a project using their email address. If\
-        \ the user exists, they are immediately assigned to the project with the specified\
-        \ role. If the user does not exist, a pending invitation will be created (future\
-        \ functionality)."
+        \ the user exists, the API assigns the user to the project with the specified\
+        \ role at once. If the user was not an active member before, the API sends\
+        \ an invitation email to the user. If the user is an active member, the API\
+        \ only changes the role and sends no email. If no user has the email address,\
+        \ the API returns 404."
       operationId: inviteUserToProject
       parameters:
       - description: Project ID
@@ -11249,7 +11372,7 @@ paths:
     put:
       description: "Replaces row-level entity access scopes for the role. Conditions\
         \ filter entity visibility based on field/attribute comparisons (operators:\
-        \ eq, neq, gt, lt, like, not-like, empty, not-empty)."
+        \ eq, neq, gt, gte, lt, lte, contains, not_contains, is_empty, is_not_empty)."
       operationId: setRoleScopes
       parameters:
       - description: "The project this call acts on. A credential proves identity\
@@ -13277,6 +13400,7 @@ components:
     AddListItemRequest:
       description: Payload for adding a new item to a List attribute.
       example:
+        tone: settled
         id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
         value: Green
         sort_order: 1
@@ -13296,6 +13420,16 @@ components:
           example: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
           format: uuid
           nullable: true
+          type: string
+        tone:
+          default: neutral
+          description: Semantic tone for this choice option.
+          enum:
+          - neutral
+          - settled
+          - warning
+          - danger
+          example: settled
           type: string
       required:
       - value
@@ -13318,6 +13452,17 @@ components:
         - 018b2f1b-8c1a-75b3-8000-7f0000010001
         deleted_at: 2000-01-23T04:56:07.000+00:00
         slug: product_color
+        list_items:
+        - tone: neutral
+          attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
+          id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
+          value: Red
+          sort_order: 0
+        - tone: neutral
+          attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
+          id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
+          value: Red
+          sort_order: 0
       properties:
         id:
           description: Attribute UUID
@@ -13370,6 +13515,13 @@ components:
           type: array
         reference_config:
           $ref: "#/components/schemas/AttributeResponse_reference_config"
+        list_items:
+          description: Selectable choice options for List (2) attributes (omitted
+            for non-list attributes)
+          items:
+            $ref: "#/components/schemas/ListItemResponse"
+          nullable: true
+          type: array
         created_at:
           description: Creation timestamp
           example: 2026-01-15T10:30:00Z
@@ -13472,6 +13624,7 @@ components:
     ListItemResponse:
       description: Selectable choice option item for a List-type attribute.
       example:
+        tone: neutral
         attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
         id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
         value: Red
@@ -13495,6 +13648,15 @@ components:
           description: Display sorting rank (lower numbers first)
           example: 0
           type: integer
+        tone:
+          description: Semantic tone for this choice option
+          enum:
+          - neutral
+          - settled
+          - warning
+          - danger
+          example: neutral
+          type: string
       title: List Item Response
       type: object
     PatchAttributeRequest:
@@ -13584,6 +13746,7 @@ components:
     ListItemInput:
       description: Specification for an individual list item option.
       example:
+        tone: danger
         id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
         value: Red
         sort_order: 0
@@ -13605,6 +13768,16 @@ components:
           format: uuid
           nullable: true
           type: string
+        tone:
+          default: neutral
+          description: Semantic tone for this choice option.
+          enum:
+          - neutral
+          - settled
+          - warning
+          - danger
+          example: danger
+          type: string
       required:
       - value
       type: object
@@ -13613,10 +13786,12 @@ components:
         for a List-type attribute.
       example:
         items:
-        - id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
+        - tone: danger
+          id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
           value: Red
           sort_order: 0
-        - id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
+        - tone: danger
+          id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
           value: Red
           sort_order: 0
       properties:
@@ -13712,6 +13887,7 @@ components:
     UpdateListItemRequest:
       description: Payload for updating an existing list item.
       example:
+        tone: warning
         value: Blue
         sort_order: 1
       properties:
@@ -13724,6 +13900,16 @@ components:
           description: Updated display sorting rank (lower numbers appear first).
           example: 1
           type: integer
+        tone:
+          default: neutral
+          description: Semantic tone for this choice option.
+          enum:
+          - neutral
+          - settled
+          - warning
+          - danger
+          example: warning
+          type: string
       required:
       - value
       type: object
@@ -13732,6 +13918,7 @@ components:
         or action
       example:
         occurred_at: 2026-08-26T12:00:00Z
+        actor: ""
         event_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
         event_type: entity.updated
         resource_type: entity
@@ -13773,6 +13960,10 @@ components:
           example: demo@omnismith.io
           nullable: true
           type: string
+        actor:
+          allOf:
+          - $ref: "#/components/schemas/ActorResponse"
+          nullable: true
         correlation_id:
           description: Distributed tracing correlation identifier
           example: corr-018b2f1b-8c1a-75b3
@@ -15046,9 +15237,10 @@ components:
           description: "Filter groups: clauses inside a group are AND-ed, groups are\
             \ OR-ed. `[]` applies no filter, `[[a, b]]` is `a AND b`, `[[a], [b, c]]`\
             \ is `a OR (b AND c)`. Each clause is `{field, operator, value}` — see\
-            \ the `EntityFilter` schema for the shape. Unknown fields, operators that\
-            \ do not fit the field, malformed values, and reference paths into a template\
-            \ you cannot view are refused with 400/403."
+            \ the `EntityFilter` schema for the shape. Unknown operators are refused\
+            \ with 422; unknown fields, operators that do not fit the field, malformed\
+            \ values, and reference paths into a template you cannot view are refused\
+            \ with 400/403."
           example:
           - - field: price
               operator: gt
@@ -15699,9 +15891,11 @@ components:
         reference: ""
         name: Component
         options:
-        - id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
+        - tone: neutral
+          id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
           value: Active
-        - id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
+        - tone: neutral
+          id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
           value: Active
         description: Which part of the system this touches
         id: 018b2f1b-8c1a-75b3-8000-7f0000010000
@@ -16063,6 +16257,7 @@ components:
     ListOptionOverviewResponse:
       description: Selectable choice option for a list attribute.
       example:
+        tone: neutral
         id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
         value: Active
       properties:
@@ -16075,8 +16270,18 @@ components:
           description: Option display value / choice label
           example: Active
           type: string
+        tone:
+          description: Semantic tone for this choice option
+          enum:
+          - neutral
+          - settled
+          - warning
+          - danger
+          example: neutral
+          type: string
       required:
       - id
+      - tone
       - value
       title: List Option Overview Response
       type: object
@@ -16129,6 +16334,7 @@ components:
             preset: stripe
             enabled: true
             url: https://api.omnismith.io/v1/inbound/01a0f0e2-7c1a-7000-8000-0000000000aa/01a0f0e2-7c1a-7000-8000-000000000001
+          display_attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
           name: Dev Ticket
           description: Engineering issue or task
           attributes:
@@ -16246,6 +16452,7 @@ components:
               required: true
             slug: resolve_ticket
           slug: dev_ticket
+          display_attribute_slug: title
         - inbound_endpoints:
           - mode: upsert
             name: Stripe customers
@@ -16259,6 +16466,7 @@ components:
             preset: stripe
             enabled: true
             url: https://api.omnismith.io/v1/inbound/01a0f0e2-7c1a-7000-8000-0000000000aa/01a0f0e2-7c1a-7000-8000-000000000001
+          display_attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
           name: Dev Ticket
           description: Engineering issue or task
           attributes:
@@ -16376,13 +16584,16 @@ components:
               required: true
             slug: resolve_ticket
           slug: dev_ticket
+          display_attribute_slug: title
         attributes:
         - reference: ""
           name: Component
           options:
-          - id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
+          - tone: neutral
+            id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
             value: Active
-          - id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
+          - tone: neutral
+            id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
             value: Active
           description: Which part of the system this touches
           id: 018b2f1b-8c1a-75b3-8000-7f0000010000
@@ -16391,9 +16602,11 @@ components:
         - reference: ""
           name: Component
           options:
-          - id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
+          - tone: neutral
+            id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
             value: Active
-          - id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
+          - tone: neutral
+            id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
             value: Active
           description: Which part of the system this touches
           id: 018b2f1b-8c1a-75b3-8000-7f0000010000
@@ -16473,6 +16686,7 @@ components:
           preset: stripe
           enabled: true
           url: https://api.omnismith.io/v1/inbound/01a0f0e2-7c1a-7000-8000-0000000000aa/01a0f0e2-7c1a-7000-8000-000000000001
+        display_attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
         name: Dev Ticket
         description: Engineering issue or task
         attributes:
@@ -16590,6 +16804,7 @@ components:
             required: true
           slug: resolve_ticket
         slug: dev_ticket
+        display_attribute_slug: title
       properties:
         id:
           description: Template UUID
@@ -16608,6 +16823,18 @@ components:
         description:
           description: Template description
           example: Engineering issue or task
+          nullable: true
+          type: string
+        display_attribute_id:
+          description: Explicit bound displayable dimension attribute UUID used as
+            the record title
+          example: 018b2f1b-8c1a-75b3-8000-7f0000010000
+          format: uuid
+          nullable: true
+          type: string
+        display_attribute_slug:
+          description: "Slug of the display attribute, when set"
+          example: title
           nullable: true
           type: string
         attributes:
@@ -16912,9 +17139,10 @@ components:
             \ endpoint: Filter groups: clauses inside a group are AND-ed, groups are\
             \ OR-ed. `[]` applies no filter, `[[a, b]]` is `a AND b`, `[[a], [b, c]]`\
             \ is `a OR (b AND c)`. Each clause is `{field, operator, value}` — see\
-            \ the `EntityFilter` schema for the shape. Unknown fields, operators that\
-            \ do not fit the field, malformed values, and reference paths into a template\
-            \ you cannot view are refused with 400/403."
+            \ the `EntityFilter` schema for the shape. Unknown operators are refused\
+            \ with 422; unknown fields, operators that do not fit the field, malformed\
+            \ values, and reference paths into a template you cannot view are refused\
+            \ with 400/403."
           example:
           - - field: status
               operator: eq
@@ -17467,20 +17695,22 @@ components:
           example: price
           type: string
         operator:
-          description: "eq, neq, gt, lt, like (case-insensitive substring), not-like,\
-            \ empty, not-empty, in, not-in, between"
+          description: "eq, neq, gt, gte, lt, lte, contains (case-insensitive substring),\
+            \ not_contains, in, not_in, between, is_empty, is_not_empty"
           enum:
           - eq
           - neq
           - gt
+          - gte
           - lt
-          - like
-          - not-like
-          - empty
-          - not-empty
+          - lte
+          - contains
+          - not_contains
           - in
-          - not-in
+          - not_in
           - between
+          - is_empty
+          - is_not_empty
           example: gt
           type: string
         value:
@@ -17672,9 +17902,10 @@ components:
           description: "Filter groups: clauses inside a group are AND-ed, groups are\
             \ OR-ed. `[]` applies no filter, `[[a, b]]` is `a AND b`, `[[a], [b, c]]`\
             \ is `a OR (b AND c)`. Each clause is `{field, operator, value}` — see\
-            \ the `EntityFilter` schema for the shape. Unknown fields, operators that\
-            \ do not fit the field, malformed values, and reference paths into a template\
-            \ you cannot view are refused with 400/403."
+            \ the `EntityFilter` schema for the shape. Unknown operators are refused\
+            \ with 422; unknown fields, operators that do not fit the field, malformed\
+            \ values, and reference paths into a template you cannot view are refused\
+            \ with 400/403."
           example:
           - - field: price
               operator: gt
@@ -18005,9 +18236,10 @@ components:
           description: "Filter groups: clauses inside a group are AND-ed, groups are\
             \ OR-ed. `[]` applies no filter, `[[a, b]]` is `a AND b`, `[[a], [b, c]]`\
             \ is `a OR (b AND c)`. Each clause is `{field, operator, value}` — see\
-            \ the `EntityFilter` schema for the shape. Unknown fields, operators that\
-            \ do not fit the field, malformed values, and reference paths into a template\
-            \ you cannot view are refused with 400/403."
+            \ the `EntityFilter` schema for the shape. Unknown operators are refused\
+            \ with 422; unknown fields, operators that do not fit the field, malformed\
+            \ values, and reference paths into a template you cannot view are refused\
+            \ with 400/403."
           example:
           - - field: status
               operator: in
@@ -19289,6 +19521,86 @@ components:
             \ as the endpoint's `mapping`. It is not saved."
           type: object
       type: object
+    ProjectInboundEndpointResponse:
+      description: Project-level summary of an inbound webhook endpoint including
+        template metadata and delivery health.
+      example:
+        mode: upsert
+        template_name: Customer
+        template_slug: customer
+        name: Stripe Customers
+        last_delivery:
+          received_at: 2026-08-26T12:00:00Z
+          outcome: processed
+        template_id: 0195a8f2-c3e4-7123-8000-000000000001
+        id: 0195a8f2-c3e4-7123-8000-000000000010
+        preset: stripe
+        enabled: true
+        url: https://api.omnismith.io/inbound/0195a8f2-c3e4-7123-8000-000000000000/0195a8f2-c3e4-7123-8000-000000000010
+        last_signature_failure_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          example: 0195a8f2-c3e4-7123-8000-000000000010
+          format: uuid
+          type: string
+        name:
+          example: Stripe Customers
+          type: string
+        template_id:
+          example: 0195a8f2-c3e4-7123-8000-000000000001
+          format: uuid
+          type: string
+        template_name:
+          example: Customer
+          type: string
+        template_slug:
+          example: customer
+          type: string
+        mode:
+          enum:
+          - create
+          - update
+          - upsert
+          example: upsert
+          type: string
+        preset:
+          enum:
+          - github
+          - stripe
+          - shopify
+          - standard_webhooks
+          - lemonsqueezy
+          - shared_secret_header
+          - custom_hmac
+          example: stripe
+          type: string
+        enabled:
+          example: true
+          type: boolean
+        url:
+          example: https://api.omnismith.io/inbound/0195a8f2-c3e4-7123-8000-000000000000/0195a8f2-c3e4-7123-8000-000000000010
+          type: string
+        last_delivery:
+          $ref: "#/components/schemas/ProjectInboundEndpointResponse_last_delivery"
+        last_signature_failure_at:
+          format: date-time
+          nullable: true
+          type: string
+          example: null
+      required:
+      - enabled
+      - id
+      - last_delivery
+      - last_signature_failure_at
+      - mode
+      - name
+      - preset
+      - template_id
+      - template_name
+      - template_slug
+      - url
+      title: Project Inbound Endpoint Response
+      type: object
     UpdateInboundEndpointRequest:
       description: Send at least one field. Omitted fields keep their value.
       example:
@@ -19580,6 +19892,64 @@ components:
       - code_challenge
       - project_ids
       - redirect_uri
+      type: object
+    AuthorizedOAuthClientResponse:
+      description: Summary of an external OAuth/MCP client currently authorized by
+        the authenticated user.
+      example:
+        last_used_at: 2026-08-26T12:30:00Z
+        scopes:
+        - mcp:read
+        - mcp:write
+        client_name: Claude Desktop
+        project_ids:
+        - 0190a1b2-c3d4-7e8f-9a0b-1c2d3e4f5a6b
+        authorized_at: 2026-08-26T12:00:00Z
+        client_id: omni_client_0195a8f2c3e471238000000000000001
+      properties:
+        client_id:
+          description: OAuth client identifier
+          example: omni_client_0195a8f2c3e471238000000000000001
+          type: string
+        client_name:
+          description: Human-readable display name of the OAuth client
+          example: Claude Desktop
+          type: string
+        scopes:
+          description: Granted OAuth scopes
+          example:
+          - mcp:read
+          - mcp:write
+          items:
+            type: string
+          type: array
+        project_ids:
+          description: Project UUIDs the user granted this client access to
+          example:
+          - 0190a1b2-c3d4-7e8f-9a0b-1c2d3e4f5a6b
+          items:
+            format: uuid
+            type: string
+          type: array
+        authorized_at:
+          description: ISO 8601 timestamp when the user first authorized this client
+          example: 2026-08-26T12:00:00Z
+          format: date-time
+          type: string
+        last_used_at:
+          description: ISO 8601 timestamp of the most recent token issuance or refresh
+            for this client
+          example: 2026-08-26T12:30:00Z
+          format: date-time
+          type: string
+      required:
+      - authorized_at
+      - client_id
+      - client_name
+      - last_used_at
+      - project_ids
+      - scopes
+      title: Authorized OAuth Client Response
       type: object
     OAuthTokenRequest:
       description: OAuth 2.0 token grant request (RFC 6749 / RFC 7636) for authorization_code
@@ -19935,11 +20305,13 @@ components:
           - eq
           - neq
           - gt
+          - gte
           - lt
-          - like
-          - not-like
-          - empty
-          - not-empty
+          - lte
+          - contains
+          - not_contains
+          - is_empty
+          - is_not_empty
           example: eq
           type: string
         value:
@@ -20130,11 +20502,13 @@ components:
           - eq
           - neq
           - gt
+          - gte
           - lt
-          - like
-          - not-like
-          - empty
-          - not-empty
+          - lte
+          - contains
+          - not_contains
+          - is_empty
+          - is_not_empty
           type: string
         value:
           nullable: true
@@ -20152,6 +20526,37 @@ components:
           type: string
       required:
       - name
+      type: object
+    ActorResponse:
+      description: Structured attribution identifying the principal that initiated
+        a write or event
+      properties:
+        kind:
+          description: Principal category
+          enum:
+          - user
+          - agent
+          - token
+          - automation
+          - inbound
+          example: user
+          type: string
+        id:
+          description: "Principal identifier (user UUID, OAuth client id, \"assistant\"\
+            , token UUID, automation UUID, or inbound endpoint UUID)"
+          example: 018b2f1b-8c1a-75b3-8000-7f0000010000
+          type: string
+        name:
+          description: "Human-readable principal display name (user email, OAuth client\
+            \ name, \"Assistant\", token name, automation name, or inbound endpoint\
+            \ name)"
+          example: demo@omnismith.io
+          type: string
+      required:
+      - id
+      - kind
+      - name
+      title: Actor
       type: object
     ErrorResponse:
       description: Generic error response (RFC 7807)
@@ -20251,6 +20656,7 @@ components:
         attribute_slugs:
         - product_color
         - product_color
+        display_attribute_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         name: Product SKU
         groups:
         - attribute_ids:
@@ -20352,6 +20758,12 @@ components:
           example: product_sku
           nullable: true
           type: string
+        display_attribute_id:
+          description: "Optional UUID of a bound displayable dimension attribute (string,\
+            \ number, date, or datetime) used as the record title."
+          format: uuid
+          nullable: true
+          type: string
       required:
       - name
       type: object
@@ -20365,6 +20777,7 @@ components:
         attribute_slugs:
         - product_color
         - product_color
+        display_attribute_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         name: Product SKU
         groups:
         - attribute_ids:
@@ -20458,6 +20871,13 @@ components:
         slug:
           description: New unique slug identifier within the project.
           example: product_sku
+          nullable: true
+          type: string
+        display_attribute_id:
+          description: "Optional UUID of a bound displayable dimension attribute (string,\
+            \ number, date, or datetime) used as the record title. Omit to keep current\
+            \ value; send null to clear."
+          format: uuid
           nullable: true
           type: string
       type: object
@@ -20617,11 +21037,7 @@ components:
       description: "Template schema details including attribute bindings, default\
         \ values, and visual groups."
       example:
-        attribute_ids:
-        - 018b2f1b-8c1a-75b3-8000-7f0000010000
-        - 018b2f1b-8c1a-75b3-8000-7f0000010000
-        updated_at: 2026-01-15T10:30:00Z
-        name: Product SKU
+        display_attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
         description: E-commerce physical product catalog schema
         groups:
         - attribute_ids:
@@ -20641,6 +21057,12 @@ components:
           description: Primary identifying fields
           id: 018b2f1b-8c1a-75b3-8000-7f0000010020
         created_at: 2026-01-15T10:30:00Z
+        deleted_at: 2000-01-23T04:56:07.000+00:00
+        attribute_ids:
+        - 018b2f1b-8c1a-75b3-8000-7f0000010000
+        - 018b2f1b-8c1a-75b3-8000-7f0000010000
+        updated_at: 2026-01-15T10:30:00Z
+        name: Product SKU
         attributes:
         - attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
           default_value: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
@@ -20648,7 +21070,6 @@ components:
           default_value: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
         id: 018b2f1b-8c1a-75b3-8000-7f0000010010
         category: Catalog
-        deleted_at: 2000-01-23T04:56:07.000+00:00
         slug: product_sku
         pinned_metric_ids:
         - 018b2f1b-8c1a-75b3-8000-7f0000010000
@@ -20704,6 +21125,13 @@ components:
             format: uuid
             type: string
           type: array
+        display_attribute_id:
+          description: "Explicit bound displayable dimension attribute UUID used as\
+            \ the record title, or null if unset."
+          example: 018b2f1b-8c1a-75b3-8000-7f0000010000
+          format: uuid
+          nullable: true
+          type: string
         created_at:
           description: Creation timestamp
           example: 2026-01-15T10:30:00Z
@@ -20731,6 +21159,7 @@ components:
         attribute_slugs:
         - product_color
         - product_color
+        display_attribute_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         name: Product SKU
         groups:
         - attribute_ids:
@@ -20819,6 +21248,13 @@ components:
         slug:
           description: Updated unique slug identifier within the project.
           example: product_sku
+          nullable: true
+          type: string
+        display_attribute_id:
+          description: "Optional UUID of a bound displayable dimension attribute (string,\
+            \ number, date, or datetime) used as the record title. Omit to keep current\
+            \ value; send null to clear."
+          format: uuid
           nullable: true
           type: string
       required:
@@ -20932,14 +21368,14 @@ components:
         - scheduled_date
         group_by: platform
         template_id: content_item
-        filters:
-        - field: platform
-          operator: eq
-          value: telegram
-          is_active: true
         sort:
           active: created_at
           direction: desc
+        filter_groups:
+        - - field: platform
+            operator: eq
+            value: telegram
+            is_active: true
         search_string: manifesto
       properties:
         template_id:
@@ -20952,18 +21388,22 @@ components:
             \ Channel Hub\", \"All Pipeline\")"
           example: Telegram Channel Hub
           type: string
-        filters:
-          description: "Dynamic filtering rules applied to entities rendered in this\
-            \ view pane. Attribute field can be specified by attribute UUID or attribute\
-            \ slug (e.g. [{\"field\": \"platform\", \"operator\": \"eq\", \"value\"\
-            : \"<list_item_id_or_slug>\", \"is_active\": true}])."
+        filter_groups:
+          description: "Grouped OR-of-AND filter conditions applied to entities in\
+            \ this view: conditions inside a group are AND-ed, groups are OR-ed. `[]`\
+            \ applies no filter, `[[a, b]]` is `a AND b`, `[[a], [b, c]]` is `a OR\
+            \ (b AND c)`. Each condition has `{field, operator, value, is_active}`.\
+            \ Non-canonical operators, flat arrays, empty groups, or invalid value\
+            \ shapes are refused with 422."
           example:
-          - field: platform
-            operator: eq
-            value: telegram
-            is_active: true
+          - - field: platform
+              operator: eq
+              value: telegram
+              is_active: true
           items:
-            type: object
+            items:
+              $ref: "#/components/schemas/WorkspaceViewFilter"
+            type: array
           type: array
         search_string:
           description: Initial search query string applied to entities in this view
@@ -21077,11 +21517,6 @@ components:
           - ip_address
           - created_at
           created_at: 2026-08-26T12:00:00Z
-          filters:
-          - field: status
-            operator: eq
-            value: active
-            is_active: true
           sort:
             active: created_at
             direction: desc
@@ -21092,6 +21527,11 @@ components:
           group_by: platform
           template_id: 0190a1b2-c3d4-7e8f-9a0b-1c2d3e4f5a6a
           id: 0190a1b2-c3d4-7e8f-9a0b-1c2d3e4f5a6c
+          filter_groups:
+          - - field: status
+              operator: eq
+              value: active
+              is_active: true
         - search_mode: keyword
           pane_order: 0
           display_mode: table
@@ -21101,11 +21541,6 @@ components:
           - ip_address
           - created_at
           created_at: 2026-08-26T12:00:00Z
-          filters:
-          - field: status
-            operator: eq
-            value: active
-            is_active: true
           sort:
             active: created_at
             direction: desc
@@ -21116,6 +21551,11 @@ components:
           group_by: platform
           template_id: 0190a1b2-c3d4-7e8f-9a0b-1c2d3e4f5a6a
           id: 0190a1b2-c3d4-7e8f-9a0b-1c2d3e4f5a6c
+          filter_groups:
+          - - field: status
+              operator: eq
+              value: active
+              is_active: true
       properties:
         id:
           description: Workspace unique identifier
@@ -21229,7 +21669,7 @@ components:
       type: object
     WorkspaceViewResponse:
       description: "Workspace view / pane configuration including template binding,\
-        \ filters, search settings, and presentation modes"
+        \ filter groups, search settings, and presentation modes"
       example:
         search_mode: keyword
         pane_order: 0
@@ -21240,11 +21680,6 @@ components:
         - ip_address
         - created_at
         created_at: 2026-08-26T12:00:00Z
-        filters:
-        - field: status
-          operator: eq
-          value: active
-          is_active: true
         sort:
           active: created_at
           direction: desc
@@ -21255,6 +21690,11 @@ components:
         group_by: platform
         template_id: 0190a1b2-c3d4-7e8f-9a0b-1c2d3e4f5a6a
         id: 0190a1b2-c3d4-7e8f-9a0b-1c2d3e4f5a6c
+        filter_groups:
+        - - field: status
+            operator: eq
+            value: active
+            is_active: true
       properties:
         id:
           description: Workspace view unique identifier
@@ -21275,15 +21715,22 @@ components:
           description: Display name for the view pane tab or header
           example: Active Gateways
           type: string
-        filters:
-          description: Dynamic filter rules applied to entities in this view
+        filter_groups:
+          description: "Grouped OR-of-AND filter conditions applied to entities in\
+            \ this view: conditions inside a group are AND-ed, groups are OR-ed. `[]`\
+            \ applies no filter, `[[a, b]]` is `a AND b`, `[[a], [b, c]]` is `a OR\
+            \ (b AND c)`. Each condition has `{field, operator, value, is_active}`.\
+            \ Non-canonical operators, flat arrays, empty groups, or invalid value\
+            \ shapes are refused with 422."
           example:
-          - field: status
-            operator: eq
-            value: active
-            is_active: true
+          - - field: status
+              operator: eq
+              value: active
+              is_active: true
           items:
-            type: object
+            items:
+              $ref: "#/components/schemas/WorkspaceViewFilter"
+            type: array
           type: array
         search_string:
           description: Active search query string
@@ -21394,14 +21841,14 @@ components:
         - status
         - scheduled_date
         group_by: platform
-        filters:
-        - field: platform
-          operator: eq
-          value: telegram
-          is_active: true
         sort:
           active: created_at
           direction: desc
+        filter_groups:
+        - - field: platform
+            operator: eq
+            value: telegram
+            is_active: true
         search_string: manifesto
       properties:
         name:
@@ -21409,19 +21856,23 @@ components:
           example: Telegram Channel Hub
           nullable: true
           type: string
-        filters:
-          description: "Updated dynamic filtering rules applied to entities in this\
-            \ view. Attribute field can be specified by attribute UUID or attribute\
-            \ slug (e.g. [{\"field\": \"platform\", \"operator\": \"eq\", \"value\"\
-            : \"<list_item_id_or_slug>\", \"is_active\": true}])."
+        filter_groups:
+          description: "Grouped OR-of-AND filter conditions applied to entities in\
+            \ this view: conditions inside a group are AND-ed, groups are OR-ed. `[]`\
+            \ applies no filter, `[[a, b]]` is `a AND b`, `[[a], [b, c]]` is `a OR\
+            \ (b AND c)`. Each condition has `{field, operator, value, is_active}`.\
+            \ Non-canonical operators, flat arrays, empty groups, or invalid value\
+            \ shapes are refused with 422. Omit to keep the current filter groups;\
+            \ pass `[]` to clear them."
           example:
-          - field: platform
-            operator: eq
-            value: telegram
-            is_active: true
+          - - field: platform
+              operator: eq
+              value: telegram
+              is_active: true
           items:
-            type: object
-          nullable: true
+            items:
+              $ref: "#/components/schemas/WorkspaceViewFilter"
+            type: array
           type: array
         search_string:
           description: Updated search query string applied to entities in this view
@@ -21475,6 +21926,49 @@ components:
           nullable: true
           type: string
       title: Update Workspace View Request
+      type: object
+    WorkspaceViewFilter:
+      additionalProperties: false
+      description: One saved filter condition inside a workspace view filter group.
+        The value shape follows the operator.
+      properties:
+        field:
+          description: "Attribute slug or UUID, a standard field (`id`, `created_at`,\
+            \ `updated_at`, `external_key`), a one-hop reference path `<reference>.<attribute>`,\
+            \ or `\"__restricted__\"` when hidden from the caller's role."
+          example: platform
+          type: string
+        operator:
+          description: "Canonical filter operator: eq, neq, gt, gte, lt, lte, contains,\
+            \ not_contains, in, not_in, between, is_empty, is_not_empty"
+          enum:
+          - eq
+          - neq
+          - gt
+          - gte
+          - lt
+          - lte
+          - contains
+          - not_contains
+          - in
+          - not_in
+          - between
+          - is_empty
+          - is_not_empty
+          example: eq
+          type: string
+        value:
+          $ref: "#/components/schemas/WorkspaceViewFilter_value"
+        is_active:
+          default: true
+          description: Whether this filter condition is currently active in the saved
+            view
+          example: true
+          type: boolean
+      required:
+      - field
+      - operator
+      title: Workspace View Filter
       type: object
     listAccessTokens_200_response:
       example:
@@ -21534,11 +22028,13 @@ components:
     listAttributeItems_200_response:
       example:
         data:
-        - attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
+        - tone: neutral
+          attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
           id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
           value: Red
           sort_order: 0
-        - attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
+        - tone: neutral
+          attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
           id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
           value: Red
           sort_order: 0
@@ -21576,6 +22072,17 @@ components:
           - 018b2f1b-8c1a-75b3-8000-7f0000010001
           deleted_at: 2000-01-23T04:56:07.000+00:00
           slug: product_color
+          list_items:
+          - tone: neutral
+            attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
+            id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
+            value: Red
+            sort_order: 0
+          - tone: neutral
+            attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
+            id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
+            value: Red
+            sort_order: 0
         - reference_config:
             target_attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010003
             target_template_id: 018b2f1b-8c1a-75b3-8000-7f0000010002
@@ -21591,6 +22098,17 @@ components:
           - 018b2f1b-8c1a-75b3-8000-7f0000010001
           deleted_at: 2000-01-23T04:56:07.000+00:00
           slug: product_color
+          list_items:
+          - tone: neutral
+            attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
+            id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
+            value: Red
+            sort_order: 0
+          - tone: neutral
+            attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
+            id: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
+            value: Red
+            sort_order: 0
       properties:
         data:
           items:
@@ -21611,6 +22129,7 @@ components:
         total: 87
         items:
         - occurred_at: 2026-08-26T12:00:00Z
+          actor: ""
           event_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
           event_type: entity.updated
           resource_type: entity
@@ -21619,6 +22138,7 @@ components:
           correlation_id: corr-018b2f1b-8c1a-75b3
           value: "Updated attributes: price, status"
         - occurred_at: 2026-08-26T12:00:00Z
+          actor: ""
           event_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
           event_type: entity.updated
           resource_type: entity
@@ -22241,6 +22761,7 @@ components:
       type: object
     getEntityHistory_200_response_items_inner:
       example:
+        actor: ""
         action_slug: confirm_attendance
         attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010002
         created_at: 2026-08-26T12:05:00Z
@@ -22278,6 +22799,10 @@ components:
           example: demo@omnismith.io
           nullable: true
           type: string
+        actor:
+          allOf:
+          - $ref: "#/components/schemas/ActorResponse"
+          nullable: true
         action_slug:
           description: "Slug of the entity action that produced this change, when\
             \ the write was an action execution rather than a plain update"
@@ -22289,14 +22814,16 @@ components:
       example:
         total: 12
         items:
-        - action_slug: confirm_attendance
+        - actor: ""
+          action_slug: confirm_attendance
           attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010002
           created_at: 2026-08-26T12:05:00Z
           author_email: demo@omnismith.io
           old_value: "129.99"
           entity_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
           value: "149.99"
-        - action_slug: confirm_attendance
+        - actor: ""
+          action_slug: confirm_attendance
           attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010002
           created_at: 2026-08-26T12:05:00Z
           author_email: demo@omnismith.io
@@ -22863,6 +23390,41 @@ components:
       - data
       - total
       type: object
+    listProjectInboundEndpoints_200_response:
+      example:
+        data:
+        - mode: upsert
+          template_name: Customer
+          template_slug: customer
+          name: Stripe Customers
+          last_delivery:
+            received_at: 2026-08-26T12:00:00Z
+            outcome: processed
+          template_id: 0195a8f2-c3e4-7123-8000-000000000001
+          id: 0195a8f2-c3e4-7123-8000-000000000010
+          preset: stripe
+          enabled: true
+          url: https://api.omnismith.io/inbound/0195a8f2-c3e4-7123-8000-000000000000/0195a8f2-c3e4-7123-8000-000000000010
+          last_signature_failure_at: 2000-01-23T04:56:07.000+00:00
+        - mode: upsert
+          template_name: Customer
+          template_slug: customer
+          name: Stripe Customers
+          last_delivery:
+            received_at: 2026-08-26T12:00:00Z
+            outcome: processed
+          template_id: 0195a8f2-c3e4-7123-8000-000000000001
+          id: 0195a8f2-c3e4-7123-8000-000000000010
+          preset: stripe
+          enabled: true
+          url: https://api.omnismith.io/inbound/0195a8f2-c3e4-7123-8000-000000000000/0195a8f2-c3e4-7123-8000-000000000010
+          last_signature_failure_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/ProjectInboundEndpointResponse"
+          type: array
+      type: object
     previewInboundMapping_200_response_items_inner:
       example:
         external_key: stripe:cus_1
@@ -23426,6 +23988,33 @@ components:
           example: https://omnismith.io/logo.png
           type: string
       type: object
+    listAuthorizedOAuthClients_200_response:
+      example:
+        data:
+        - last_used_at: 2026-08-26T12:30:00Z
+          scopes:
+          - mcp:read
+          - mcp:write
+          client_name: Claude Desktop
+          project_ids:
+          - 0190a1b2-c3d4-7e8f-9a0b-1c2d3e4f5a6b
+          authorized_at: 2026-08-26T12:00:00Z
+          client_id: omni_client_0195a8f2c3e471238000000000000001
+        - last_used_at: 2026-08-26T12:30:00Z
+          scopes:
+          - mcp:read
+          - mcp:write
+          client_name: Claude Desktop
+          project_ids:
+          - 0190a1b2-c3d4-7e8f-9a0b-1c2d3e4f5a6b
+          authorized_at: 2026-08-26T12:00:00Z
+          client_id: omni_client_0195a8f2c3e471238000000000000001
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/AuthorizedOAuthClientResponse"
+          type: array
+      type: object
     registerOAuthClient_201_response:
       example:
         grant_types:
@@ -23646,11 +24235,7 @@ components:
     listTemplates_200_response:
       example:
         data:
-        - attribute_ids:
-          - 018b2f1b-8c1a-75b3-8000-7f0000010000
-          - 018b2f1b-8c1a-75b3-8000-7f0000010000
-          updated_at: 2026-01-15T10:30:00Z
-          name: Product SKU
+        - display_attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
           description: E-commerce physical product catalog schema
           groups:
           - attribute_ids:
@@ -23670,6 +24255,12 @@ components:
             description: Primary identifying fields
             id: 018b2f1b-8c1a-75b3-8000-7f0000010020
           created_at: 2026-01-15T10:30:00Z
+          deleted_at: 2000-01-23T04:56:07.000+00:00
+          attribute_ids:
+          - 018b2f1b-8c1a-75b3-8000-7f0000010000
+          - 018b2f1b-8c1a-75b3-8000-7f0000010000
+          updated_at: 2026-01-15T10:30:00Z
+          name: Product SKU
           attributes:
           - attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
             default_value: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
@@ -23677,16 +24268,11 @@ components:
             default_value: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
           id: 018b2f1b-8c1a-75b3-8000-7f0000010010
           category: Catalog
-          deleted_at: 2000-01-23T04:56:07.000+00:00
           slug: product_sku
           pinned_metric_ids:
           - 018b2f1b-8c1a-75b3-8000-7f0000010000
           - 018b2f1b-8c1a-75b3-8000-7f0000010000
-        - attribute_ids:
-          - 018b2f1b-8c1a-75b3-8000-7f0000010000
-          - 018b2f1b-8c1a-75b3-8000-7f0000010000
-          updated_at: 2026-01-15T10:30:00Z
-          name: Product SKU
+        - display_attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
           description: E-commerce physical product catalog schema
           groups:
           - attribute_ids:
@@ -23706,6 +24292,12 @@ components:
             description: Primary identifying fields
             id: 018b2f1b-8c1a-75b3-8000-7f0000010020
           created_at: 2026-01-15T10:30:00Z
+          deleted_at: 2000-01-23T04:56:07.000+00:00
+          attribute_ids:
+          - 018b2f1b-8c1a-75b3-8000-7f0000010000
+          - 018b2f1b-8c1a-75b3-8000-7f0000010000
+          updated_at: 2026-01-15T10:30:00Z
+          name: Product SKU
           attributes:
           - attribute_id: 018b2f1b-8c1a-75b3-8000-7f0000010000
             default_value: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
@@ -23713,7 +24305,6 @@ components:
             default_value: 019a6b2c-8c3a-7c2e-8b3f-6c8a1a2b3c4d
           id: 018b2f1b-8c1a-75b3-8000-7f0000010010
           category: Catalog
-          deleted_at: 2000-01-23T04:56:07.000+00:00
           slug: product_sku
           pinned_metric_ids:
           - 018b2f1b-8c1a-75b3-8000-7f0000010000
@@ -23811,11 +24402,6 @@ components:
           - ip_address
           - created_at
           created_at: 2026-08-26T12:00:00Z
-          filters:
-          - field: status
-            operator: eq
-            value: active
-            is_active: true
           sort:
             active: created_at
             direction: desc
@@ -23826,6 +24412,11 @@ components:
           group_by: platform
           template_id: 0190a1b2-c3d4-7e8f-9a0b-1c2d3e4f5a6a
           id: 0190a1b2-c3d4-7e8f-9a0b-1c2d3e4f5a6c
+          filter_groups:
+          - - field: status
+              operator: eq
+              value: active
+              is_active: true
         - search_mode: keyword
           pane_order: 0
           display_mode: table
@@ -23835,11 +24426,6 @@ components:
           - ip_address
           - created_at
           created_at: 2026-08-26T12:00:00Z
-          filters:
-          - field: status
-            operator: eq
-            value: active
-            is_active: true
           sort:
             active: created_at
             direction: desc
@@ -23850,6 +24436,11 @@ components:
           group_by: platform
           template_id: 0190a1b2-c3d4-7e8f-9a0b-1c2d3e4f5a6a
           id: 0190a1b2-c3d4-7e8f-9a0b-1c2d3e4f5a6c
+          filter_groups:
+          - - field: status
+              operator: eq
+              value: active
+              is_active: true
       properties:
         data:
           items:
@@ -24393,6 +24984,14 @@ components:
           nullable: true
           type: string
       type: object
+    CreateDashboardBlockRequest_config_filters_inner_value:
+      example: active
+      nullable: true
+      oneOf:
+      - type: string
+      - items:
+          type: string
+        type: array
     CreateDashboardBlockRequest_config_filters_inner:
       properties:
         field:
@@ -24407,13 +25006,16 @@ components:
           - lt
           - lte
           - contains
+          - not_contains
           - in
+          - not_in
+          - between
+          - is_empty
+          - is_not_empty
           example: eq
           type: string
         value:
-          example: active
-          nullable: true
-          type: string
+          $ref: "#/components/schemas/CreateDashboardBlockRequest_config_filters_inner_value"
         is_active:
           default: true
           example: true
@@ -24878,7 +25480,7 @@ components:
         filters:
           description: Entity filter rules
           items:
-            type: object
+            $ref: "#/components/schemas/CreateDashboardBlockRequest_config_filters_inner"
           nullable: true
           type: array
         x:
@@ -25058,10 +25660,10 @@ components:
       - $ref: "#/components/schemas/EntityAttributesInput_value_anyOf"
       - $ref: "#/components/schemas/EntityAttributesInput_value_anyOf_1"
     EntityFilter_value:
-      description: "A string for eq / neq / gt / lt / like / not-like; a non-empty\
-        \ list of strings for in / not-in; exactly `[lower, upper]` (inclusive) for\
-        \ between; omitted for empty / not-empty. List and reference attributes compare\
-        \ the stored id, never the label."
+      description: "A string for eq / neq / gt / gte / lt / lte / contains / not_contains;\
+        \ a non-empty list of strings for in / not_in; exactly `[lower, upper]` (inclusive)\
+        \ for between; omitted for is_empty / is_not_empty. List and reference attributes\
+        \ compare the stored id, never the label."
       example: "50.00"
       nullable: true
       oneOf:
@@ -25218,6 +25820,29 @@ components:
       - items:
           type: string
         type: array
+    ProjectInboundEndpointResponse_last_delivery:
+      example:
+        received_at: 2026-08-26T12:00:00Z
+        outcome: processed
+      nullable: true
+      properties:
+        outcome:
+          enum:
+          - processed
+          - partial
+          - skipped
+          - failed
+          - rejected
+          example: processed
+          type: string
+        received_at:
+          example: 2026-08-26T12:00:00Z
+          format: date-time
+          type: string
+      required:
+      - outcome
+      - received_at
+      type: object
     MarketplaceBlueprintDetailResponse_metadata:
       description: Blueprint metadata including keywords and install stats
       example:
@@ -25357,6 +25982,18 @@ components:
           example: desc
           type: string
       type: object
+    WorkspaceViewFilter_value:
+      description: "A string for eq / neq / gt / gte / lt / lte / contains / not_contains;\
+        \ a non-empty list of strings for in / not_in; exactly `[lower, upper]` for\
+        \ between; null or omitted for is_empty / is_not_empty (or masked restricted\
+        \ fields)."
+      example: telegram
+      nullable: true
+      oneOf:
+      - type: string
+      - items:
+          type: string
+        type: array
   securitySchemes:
     bearerAuth:
       bearerFormat: JWT

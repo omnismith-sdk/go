@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **VisibleAttributes** | Pointer to **[]string** | List block visible attribute IDs | [optional] 
 **GroupBy** | Pointer to **[]string** | Aggregate block group-by fields, at most 3 | [optional] 
 **Aggregations** | Pointer to [**[]UpdateDashboardBlockRequestConfigAggregationsInner**](UpdateDashboardBlockRequestConfigAggregationsInner.md) | Aggregate block reduces (1-10 entries) | [optional] 
-**Filters** | Pointer to **[]map[string]interface{}** | Entity filter rules | [optional] 
+**Filters** | Pointer to [**[]CreateDashboardBlockRequestConfigFiltersInner**](CreateDashboardBlockRequestConfigFiltersInner.md) | Entity filter rules | [optional] 
 **X** | Pointer to **NullableInt32** | Horizontal grid column (0..11 on 12-column grid) | [optional] 
 **Y** | Pointer to **NullableInt32** | Vertical grid row (0..N) | [optional] 
 **Cols** | Pointer to **NullableInt32** | Block width in columns (1..12) | [optional] 
@@ -643,20 +643,20 @@ HasAggregations returns a boolean if a field has been set.
 UnsetAggregations ensures that no value is present for Aggregations, not even an explicit nil
 ### GetFilters
 
-`func (o *UpdateDashboardBlockRequestConfig) GetFilters() []map[string]interface{}`
+`func (o *UpdateDashboardBlockRequestConfig) GetFilters() []CreateDashboardBlockRequestConfigFiltersInner`
 
 GetFilters returns the Filters field if non-nil, zero value otherwise.
 
 ### GetFiltersOk
 
-`func (o *UpdateDashboardBlockRequestConfig) GetFiltersOk() (*[]map[string]interface{}, bool)`
+`func (o *UpdateDashboardBlockRequestConfig) GetFiltersOk() (*[]CreateDashboardBlockRequestConfigFiltersInner, bool)`
 
 GetFiltersOk returns a tuple with the Filters field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFilters
 
-`func (o *UpdateDashboardBlockRequestConfig) SetFilters(v []map[string]interface{})`
+`func (o *UpdateDashboardBlockRequestConfig) SetFilters(v []CreateDashboardBlockRequestConfigFiltersInner)`
 
 SetFilters sets Filters field to given value.
 

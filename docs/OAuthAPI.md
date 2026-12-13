@@ -9,7 +9,9 @@ Method | HTTP request | Description
 [**GetJwks**](OAuthAPI.md#GetJwks) | **Get** /.well-known/jwks.json | Get JSON Web Key Set
 [**GetOAuthAuthorizeInfo**](OAuthAPI.md#GetOAuthAuthorizeInfo) | **Get** /oauth/authorize/info | Get OAuth Authorization Consent Screen Info
 [**GetOAuthServerMetadata**](OAuthAPI.md#GetOAuthServerMetadata) | **Get** /.well-known/oauth-authorization-server | Get OAuth Authorization Server Metadata
+[**ListAuthorizedOAuthClients**](OAuthAPI.md#ListAuthorizedOAuthClients) | **Get** /oauth/authorized-clients | List authorized OAuth clients for the current user
 [**RegisterOAuthClient**](OAuthAPI.md#RegisterOAuthClient) | **Post** /oauth/register | Register Dynamic OAuth Client
+[**RevokeAuthorizedOAuthClient**](OAuthAPI.md#RevokeAuthorizedOAuthClient) | **Delete** /oauth/authorized-clients/{clientId} | Revoke all grants for an authorized OAuth client
 [**RevokeOAuthToken**](OAuthAPI.md#RevokeOAuthToken) | **Post** /oauth/revoke | Revoke OAuth Token
 
 
@@ -346,6 +348,67 @@ No authorization required
 [[Back to README]](../README.md)
 
 
+## ListAuthorizedOAuthClients
+
+> ListAuthorizedOAuthClients200Response ListAuthorizedOAuthClients(ctx).Execute()
+
+List authorized OAuth clients for the current user
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/omnismith-sdk/go"
+)
+
+func main() {
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OAuthAPI.ListAuthorizedOAuthClients(context.Background()).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OAuthAPI.ListAuthorizedOAuthClients``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListAuthorizedOAuthClients`: ListAuthorizedOAuthClients200Response
+	fmt.Fprintf(os.Stdout, "Response from `OAuthAPI.ListAuthorizedOAuthClients`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListAuthorizedOAuthClientsRequest struct via the builder pattern
+
+
+### Return type
+
+[**ListAuthorizedOAuthClients200Response**](ListAuthorizedOAuthClients200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## RegisterOAuthClient
 
 > RegisterOAuthClient201Response RegisterOAuthClient(ctx).RegisterOAuthClientRequest(registerOAuthClientRequest).Execute()
@@ -405,6 +468,74 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## RevokeAuthorizedOAuthClient
+
+> RevokeAuthorizedOAuthClient(ctx, clientId).Execute()
+
+Revoke all grants for an authorized OAuth client
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/omnismith-sdk/go"
+)
+
+func main() {
+	clientId := "omni_client_0195a8f2c3e471238000000000000001" // string | OAuth client identifier to revoke
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	r, err := apiClient.OAuthAPI.RevokeAuthorizedOAuthClient(context.Background(), clientId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OAuthAPI.RevokeAuthorizedOAuthClient``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**clientId** | **string** | OAuth client identifier to revoke | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiRevokeAuthorizedOAuthClientRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

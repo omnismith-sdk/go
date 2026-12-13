@@ -6,12 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** | List option UUID | 
 **Value** | **string** | Option display value / choice label | 
+**Tone** | **string** | Semantic tone for this choice option | 
 
 ## Methods
 
 ### NewListOptionOverviewResponse
 
-`func NewListOptionOverviewResponse(id string, value string, ) *ListOptionOverviewResponse`
+`func NewListOptionOverviewResponse(id string, value string, tone string, ) *ListOptionOverviewResponse`
 
 NewListOptionOverviewResponse instantiates a new ListOptionOverviewResponse object
 This constructor will assign default values to properties that have it defined,
@@ -64,6 +65,26 @@ and a boolean to check if the value has been set.
 `func (o *ListOptionOverviewResponse) SetValue(v string)`
 
 SetValue sets Value field to given value.
+
+
+### GetTone
+
+`func (o *ListOptionOverviewResponse) GetTone() string`
+
+GetTone returns the Tone field if non-nil, zero value otherwise.
+
+### GetToneOk
+
+`func (o *ListOptionOverviewResponse) GetToneOk() (*string, bool)`
+
+GetToneOk returns a tuple with the Tone field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTone
+
+`func (o *ListOptionOverviewResponse) SetTone(v string)`
+
+SetTone sets Tone field to given value.
 
 
 

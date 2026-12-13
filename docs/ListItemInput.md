@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Value** | **string** | Display label / value for this choice option. | 
 **SortOrder** | Pointer to **int32** | Sorting rank for displaying this option in selection lists (lower numbers appear first). | [optional] [default to 0]
 **Id** | Pointer to **NullableString** | Optional explicit UUID for the list item. Generated automatically if omitted. | [optional] 
+**Tone** | Pointer to **string** | Semantic tone for this choice option. | [optional] [default to "neutral"]
 
 ## Methods
 
@@ -107,6 +108,31 @@ HasId returns a boolean if a field has been set.
 `func (o *ListItemInput) UnsetId()`
 
 UnsetId ensures that no value is present for Id, not even an explicit nil
+### GetTone
+
+`func (o *ListItemInput) GetTone() string`
+
+GetTone returns the Tone field if non-nil, zero value otherwise.
+
+### GetToneOk
+
+`func (o *ListItemInput) GetToneOk() (*string, bool)`
+
+GetToneOk returns a tuple with the Tone field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTone
+
+`func (o *ListItemInput) SetTone(v string)`
+
+SetTone sets Tone field to given value.
+
+### HasTone
+
+`func (o *ListItemInput) HasTone() bool`
+
+HasTone returns a boolean if a field has been set.
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

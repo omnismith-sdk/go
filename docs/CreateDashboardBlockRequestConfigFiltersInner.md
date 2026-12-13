@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Field** | **string** |  | 
 **Operator** | **string** |  | 
-**Value** | Pointer to **NullableString** |  | [optional] 
+**Value** | Pointer to [**NullableCreateDashboardBlockRequestConfigFiltersInnerValue**](CreateDashboardBlockRequestConfigFiltersInnerValue.md) |  | [optional] 
 **IsActive** | Pointer to **bool** |  | [optional] [default to true]
 
 ## Methods
@@ -70,20 +70,20 @@ SetOperator sets Operator field to given value.
 
 ### GetValue
 
-`func (o *CreateDashboardBlockRequestConfigFiltersInner) GetValue() string`
+`func (o *CreateDashboardBlockRequestConfigFiltersInner) GetValue() CreateDashboardBlockRequestConfigFiltersInnerValue`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *CreateDashboardBlockRequestConfigFiltersInner) GetValueOk() (*string, bool)`
+`func (o *CreateDashboardBlockRequestConfigFiltersInner) GetValueOk() (*CreateDashboardBlockRequestConfigFiltersInnerValue, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *CreateDashboardBlockRequestConfigFiltersInner) SetValue(v string)`
+`func (o *CreateDashboardBlockRequestConfigFiltersInner) SetValue(v CreateDashboardBlockRequestConfigFiltersInnerValue)`
 
 SetValue sets Value field to given value.
 

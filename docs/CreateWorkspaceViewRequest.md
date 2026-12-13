@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **TemplateId** | **string** | Target template UUID or slug defining entity schema bound to this view pane | 
 **Name** | **string** | Display label for the view pane tab or header (e.g. \&quot;Telegram Channel Hub\&quot;, \&quot;All Pipeline\&quot;) | 
-**Filters** | Pointer to **[]map[string]interface{}** | Dynamic filtering rules applied to entities rendered in this view pane. Attribute field can be specified by attribute UUID or attribute slug (e.g. [{\&quot;field\&quot;: \&quot;platform\&quot;, \&quot;operator\&quot;: \&quot;eq\&quot;, \&quot;value\&quot;: \&quot;&lt;list_item_id_or_slug&gt;\&quot;, \&quot;is_active\&quot;: true}]). | [optional] 
+**FilterGroups** | Pointer to [**[][]WorkspaceViewFilter**]([]WorkspaceViewFilter.md) | Grouped OR-of-AND filter conditions applied to entities in this view: conditions inside a group are AND-ed, groups are OR-ed. &#x60;[]&#x60; applies no filter, &#x60;[[a, b]]&#x60; is &#x60;a AND b&#x60;, &#x60;[[a], [b, c]]&#x60; is &#x60;a OR (b AND c)&#x60;. Each condition has &#x60;{field, operator, value, is_active}&#x60;. Non-canonical operators, flat arrays, empty groups, or invalid value shapes are refused with 422. | [optional] 
 **SearchString** | Pointer to **NullableString** | Initial search query string applied to entities in this view | [optional] 
 **SearchMode** | Pointer to **string** | Search execution mode (keyword text search or semantic vector similarity search) | [optional] [default to "keyword"]
 **Sort** | Pointer to [**NullableCreateWorkspaceViewRequestSort**](CreateWorkspaceViewRequestSort.md) |  | [optional] 
@@ -74,30 +74,30 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
-### GetFilters
+### GetFilterGroups
 
-`func (o *CreateWorkspaceViewRequest) GetFilters() []map[string]interface{}`
+`func (o *CreateWorkspaceViewRequest) GetFilterGroups() [][]WorkspaceViewFilter`
 
-GetFilters returns the Filters field if non-nil, zero value otherwise.
+GetFilterGroups returns the FilterGroups field if non-nil, zero value otherwise.
 
-### GetFiltersOk
+### GetFilterGroupsOk
 
-`func (o *CreateWorkspaceViewRequest) GetFiltersOk() (*[]map[string]interface{}, bool)`
+`func (o *CreateWorkspaceViewRequest) GetFilterGroupsOk() (*[][]WorkspaceViewFilter, bool)`
 
-GetFiltersOk returns a tuple with the Filters field if it's non-nil, zero value otherwise
+GetFilterGroupsOk returns a tuple with the FilterGroups field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetFilters
+### SetFilterGroups
 
-`func (o *CreateWorkspaceViewRequest) SetFilters(v []map[string]interface{})`
+`func (o *CreateWorkspaceViewRequest) SetFilterGroups(v [][]WorkspaceViewFilter)`
 
-SetFilters sets Filters field to given value.
+SetFilterGroups sets FilterGroups field to given value.
 
-### HasFilters
+### HasFilterGroups
 
-`func (o *CreateWorkspaceViewRequest) HasFilters() bool`
+`func (o *CreateWorkspaceViewRequest) HasFilterGroups() bool`
 
-HasFilters returns a boolean if a field has been set.
+HasFilterGroups returns a boolean if a field has been set.
 
 ### GetSearchString
 

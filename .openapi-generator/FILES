@@ -33,6 +33,7 @@ configuration.go
 docs/AccessTokenResponse.md
 docs/AccessTokensAPI.md
 docs/ActionLayoutResponse.md
+docs/ActorResponse.md
 docs/AddInboundEndpointSecretRequest.md
 docs/AddListItemRequest.md
 docs/AggregateEntities200Response.md
@@ -53,6 +54,7 @@ docs/AttributesAPI.md
 docs/AuditLogAPI.md
 docs/AuditLogResponse.md
 docs/AuthAPI.md
+docs/AuthorizedOAuthClientResponse.md
 docs/AutomationAction.md
 docs/AutomationAutomationsAPI.md
 docs/AutomationExecutionResponse.md
@@ -97,6 +99,7 @@ docs/CreateDashboardBlockRequest.md
 docs/CreateDashboardBlockRequestConfig.md
 docs/CreateDashboardBlockRequestConfigAggregationsInner.md
 docs/CreateDashboardBlockRequestConfigFiltersInner.md
+docs/CreateDashboardBlockRequestConfigFiltersInnerValue.md
 docs/CreateDashboardRequest.md
 docs/CreateDashboardRequestConfig.md
 docs/CreateEntity201Response.md
@@ -201,6 +204,7 @@ docs/ListAccessTokens200Response.md
 docs/ListAttributeItems200Response.md
 docs/ListAttributes200Response.md
 docs/ListAuditLogs200Response.md
+docs/ListAuthorizedOAuthClients200Response.md
 docs/ListAutomationExecutions200Response.md
 docs/ListAutomationTimers200Response.md
 docs/ListAvailablePermissions200Response.md
@@ -215,6 +219,7 @@ docs/ListMarketplaceKeywords200Response.md
 docs/ListMarketplaceKeywords200ResponseDataInner.md
 docs/ListNotificationChannels200Response.md
 docs/ListOptionOverviewResponse.md
+docs/ListProjectInboundEndpoints200Response.md
 docs/ListProjectUsers200Response.md
 docs/ListProjects200Response.md
 docs/ListPushDevices200Response.md
@@ -244,6 +249,8 @@ docs/PortalUrlResponse.md
 docs/PreviewInboundMapping200Response.md
 docs/PreviewInboundMapping200ResponseItemsInner.md
 docs/PreviewInboundMappingRequest.md
+docs/ProjectInboundEndpointResponse.md
+docs/ProjectInboundEndpointResponseLastDelivery.md
 docs/ProjectResponse.md
 docs/ProjectSchemaResponse.md
 docs/ProjectUserResponse.md
@@ -359,6 +366,8 @@ docs/ValidationErrorResponseViolationsInner.md
 docs/ValidationErrorResponseViolationsInnerRule.md
 docs/WorkspaceDetailsResponse.md
 docs/WorkspaceResponse.md
+docs/WorkspaceViewFilter.md
+docs/WorkspaceViewFilterValue.md
 docs/WorkspaceViewResponse.md
 docs/WorkspaceViewResponseSort.md
 docs/WorkspacesAPI.md
@@ -367,6 +376,7 @@ go.mod
 go.sum
 model_access_token_response.go
 model_action_layout_response.go
+model_actor_response.go
 model_add_inbound_endpoint_secret_request.go
 model_add_list_item_request.go
 model_aggregate_entities_200_response.go
@@ -384,6 +394,7 @@ model_attribute_overview_response.go
 model_attribute_response.go
 model_attribute_response_reference_config.go
 model_audit_log_response.go
+model_authorized_o_auth_client_response.go
 model_automation_action.go
 model_automation_execution_response.go
 model_automation_execution_response_action_results_inner.go
@@ -423,6 +434,7 @@ model_create_dashboard_block_request.go
 model_create_dashboard_block_request_config.go
 model_create_dashboard_block_request_config_aggregations_inner.go
 model_create_dashboard_block_request_config_filters_inner.go
+model_create_dashboard_block_request_config_filters_inner_value.go
 model_create_dashboard_request.go
 model_create_dashboard_request_config.go
 model_create_entity_201_response.go
@@ -519,6 +531,7 @@ model_list_access_tokens_200_response.go
 model_list_attribute_items_200_response.go
 model_list_attributes_200_response.go
 model_list_audit_logs_200_response.go
+model_list_authorized_o_auth_clients_200_response.go
 model_list_automation_executions_200_response.go
 model_list_automation_timers_200_response.go
 model_list_available_permissions_200_response.go
@@ -533,6 +546,7 @@ model_list_marketplace_keywords_200_response.go
 model_list_marketplace_keywords_200_response_data_inner.go
 model_list_notification_channels_200_response.go
 model_list_option_overview_response.go
+model_list_project_inbound_endpoints_200_response.go
 model_list_project_users_200_response.go
 model_list_projects_200_response.go
 model_list_push_devices_200_response.go
@@ -560,6 +574,8 @@ model_portal_url_response.go
 model_preview_inbound_mapping_200_response.go
 model_preview_inbound_mapping_200_response_items_inner.go
 model_preview_inbound_mapping_request.go
+model_project_inbound_endpoint_response.go
+model_project_inbound_endpoint_response_last_delivery.go
 model_project_response.go
 model_project_schema_response.go
 model_project_user_response.go
@@ -670,6 +686,8 @@ model_validation_error_response_violations_inner.go
 model_validation_error_response_violations_inner_rule.go
 model_workspace_details_response.go
 model_workspace_response.go
+model_workspace_view_filter.go
+model_workspace_view_filter_value.go
 model_workspace_view_response.go
 model_workspace_view_response_sort.go
 response.go

@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **Slug** | Pointer to **NullableString** | Unique template slug identifier | [optional] 
 **Name** | **string** | Human-readable template name | 
 **Description** | Pointer to **NullableString** | Template description | [optional] 
+**DisplayAttributeId** | Pointer to **NullableString** | Explicit bound displayable dimension attribute UUID used as the record title | [optional] 
+**DisplayAttributeSlug** | Pointer to **NullableString** | Slug of the display attribute, when set | [optional] 
 **Attributes** | [**[]TemplateAttributeOverviewResponse**](TemplateAttributeOverviewResponse.md) | Ordered list of attributes belonging to this template | 
 **Rules** | [**[]EntityRuleOverviewResponse**](EntityRuleOverviewResponse.md) | Business validation rules enforced for this template | 
 **Actions** | [**[]EntityActionOverviewResponse**](EntityActionOverviewResponse.md) | Executable workflow actions and transitions for records of this template | 
@@ -142,6 +144,76 @@ HasDescription returns a boolean if a field has been set.
 `func (o *TemplateOverviewResponse) UnsetDescription()`
 
 UnsetDescription ensures that no value is present for Description, not even an explicit nil
+### GetDisplayAttributeId
+
+`func (o *TemplateOverviewResponse) GetDisplayAttributeId() string`
+
+GetDisplayAttributeId returns the DisplayAttributeId field if non-nil, zero value otherwise.
+
+### GetDisplayAttributeIdOk
+
+`func (o *TemplateOverviewResponse) GetDisplayAttributeIdOk() (*string, bool)`
+
+GetDisplayAttributeIdOk returns a tuple with the DisplayAttributeId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDisplayAttributeId
+
+`func (o *TemplateOverviewResponse) SetDisplayAttributeId(v string)`
+
+SetDisplayAttributeId sets DisplayAttributeId field to given value.
+
+### HasDisplayAttributeId
+
+`func (o *TemplateOverviewResponse) HasDisplayAttributeId() bool`
+
+HasDisplayAttributeId returns a boolean if a field has been set.
+
+### SetDisplayAttributeIdNil
+
+`func (o *TemplateOverviewResponse) SetDisplayAttributeIdNil(b bool)`
+
+ SetDisplayAttributeIdNil sets the value for DisplayAttributeId to be an explicit nil
+
+### UnsetDisplayAttributeId
+`func (o *TemplateOverviewResponse) UnsetDisplayAttributeId()`
+
+UnsetDisplayAttributeId ensures that no value is present for DisplayAttributeId, not even an explicit nil
+### GetDisplayAttributeSlug
+
+`func (o *TemplateOverviewResponse) GetDisplayAttributeSlug() string`
+
+GetDisplayAttributeSlug returns the DisplayAttributeSlug field if non-nil, zero value otherwise.
+
+### GetDisplayAttributeSlugOk
+
+`func (o *TemplateOverviewResponse) GetDisplayAttributeSlugOk() (*string, bool)`
+
+GetDisplayAttributeSlugOk returns a tuple with the DisplayAttributeSlug field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDisplayAttributeSlug
+
+`func (o *TemplateOverviewResponse) SetDisplayAttributeSlug(v string)`
+
+SetDisplayAttributeSlug sets DisplayAttributeSlug field to given value.
+
+### HasDisplayAttributeSlug
+
+`func (o *TemplateOverviewResponse) HasDisplayAttributeSlug() bool`
+
+HasDisplayAttributeSlug returns a boolean if a field has been set.
+
+### SetDisplayAttributeSlugNil
+
+`func (o *TemplateOverviewResponse) SetDisplayAttributeSlugNil(b bool)`
+
+ SetDisplayAttributeSlugNil sets the value for DisplayAttributeSlug to be an explicit nil
+
+### UnsetDisplayAttributeSlug
+`func (o *TemplateOverviewResponse) UnsetDisplayAttributeSlug()`
+
+UnsetDisplayAttributeSlug ensures that no value is present for DisplayAttributeSlug, not even an explicit nil
 ### GetAttributes
 
 `func (o *TemplateOverviewResponse) GetAttributes() []TemplateAttributeOverviewResponse`

@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **ResourceId** | Pointer to **string** | Target resource identifier (UUID) | [optional] 
 **Value** | Pointer to **string** | Summary description or serialized payload of the mutation | [optional] 
 **AuthorEmail** | Pointer to **NullableString** | Email of the authenticated user who initiated the action | [optional] 
+**Actor** | Pointer to [**NullableActorResponse**](ActorResponse.md) |  | [optional] 
 **CorrelationId** | Pointer to **NullableString** | Distributed tracing correlation identifier | [optional] 
 
 ## Methods
@@ -217,6 +218,41 @@ HasAuthorEmail returns a boolean if a field has been set.
 `func (o *AuditLogResponse) UnsetAuthorEmail()`
 
 UnsetAuthorEmail ensures that no value is present for AuthorEmail, not even an explicit nil
+### GetActor
+
+`func (o *AuditLogResponse) GetActor() ActorResponse`
+
+GetActor returns the Actor field if non-nil, zero value otherwise.
+
+### GetActorOk
+
+`func (o *AuditLogResponse) GetActorOk() (*ActorResponse, bool)`
+
+GetActorOk returns a tuple with the Actor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetActor
+
+`func (o *AuditLogResponse) SetActor(v ActorResponse)`
+
+SetActor sets Actor field to given value.
+
+### HasActor
+
+`func (o *AuditLogResponse) HasActor() bool`
+
+HasActor returns a boolean if a field has been set.
+
+### SetActorNil
+
+`func (o *AuditLogResponse) SetActorNil(b bool)`
+
+ SetActorNil sets the value for Actor to be an explicit nil
+
+### UnsetActor
+`func (o *AuditLogResponse) UnsetActor()`
+
+UnsetActor ensures that no value is present for Actor, not even an explicit nil
 ### GetCorrelationId
 
 `func (o *AuditLogResponse) GetCorrelationId() string`
